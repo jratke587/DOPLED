@@ -111,6 +111,13 @@ Public Types</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:a42e88fb9da053b4e9e0b774ce367c23c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color channels of the LEDs.  <a href="#a42e88fb9da053b4e9e0b774ce367c23c">More...</a><br /></td></tr>
 <tr class="separator:a42e88fb9da053b4e9e0b774ce367c23c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9aaab7ca587ea9f266eb3aa2ac3f07ad" id="r_a9aaab7ca587ea9f266eb3aa2ac3f07ad"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07ad">ChannelBits</a> : uint8_t { <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a">CHANNEL_RED</a> = 0b1000
+, <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07adad1c28c04919d1c8eab261c49128dd235">CHANNEL_GREEN</a> = 0b0100
+, <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160">CHANNEL_BLUE</a> = 0b0010
+, <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07ada0ea45b91f9694d2a7be8d3cf2fc100df">CHANNEL_WHITE</a> = 0b0001
+ }</td></tr>
+<tr class="memdesc:a9aaab7ca587ea9f266eb3aa2ac3f07ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color channel bits for <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a> and <a class="el" href="#a23fbb032cd831dd47416958e81c831df" title="Fills all pixels like fillChannels() and sets one pixel to white.">fillChannelsWithHead()</a>.  <a href="#a9aaab7ca587ea9f266eb3aa2ac3f07ad">More...</a><br /></td></tr>
+<tr class="separator:a9aaab7ca587ea9f266eb3aa2ac3f07ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -142,7 +149,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1a64fc8a6b799f8331e7c402c613332b" id="r_a1a64fc8a6b799f8331e7c402c613332b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a64fc8a6b799f8331e7c402c613332b">fillRandomGroups</a> (uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</td></tr>
 <tr class="memdesc:a1a64fc8a6b799f8331e7c402c613332b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates random groups and sets them to a specific color.  <br /></td></tr>
 <tr class="separator:a1a64fc8a6b799f8331e7c402c613332b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb9497de641a6142cddee37b1a64d049" id="r_afb9497de641a6142cddee37b1a64d049"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb9497de641a6142cddee37b1a64d049">fillChannels</a> (uint8_t channels)</td></tr>
+<tr class="memdesc:afb9497de641a6142cddee37b1a64d049"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills all pixels with a fixed brightness color made of whole channels.  <br /></td></tr>
+<tr class="separator:afb9497de641a6142cddee37b1a64d049"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23fbb032cd831dd47416958e81c831df" id="r_a23fbb032cd831dd47416958e81c831df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23fbb032cd831dd47416958e81c831df">fillChannelsWithHead</a> (uint8_t channels, uint8_t address, uint8_t addressBits=8, bool mirror=false)</td></tr>
+<tr class="memdesc:a23fbb032cd831dd47416958e81c831df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills all pixels like <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a> and sets one pixel to white.  <br /></td></tr>
+<tr class="separator:a23fbb032cd831dd47416958e81c831df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab62aedbc3272888e48d6196b15796f2b" id="r_ab62aedbc3272888e48d6196b15796f2b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab62aedbc3272888e48d6196b15796f2b">setFlags</a> (uint8_t flagByte)</td></tr>
+<tr class="memdesc:ab62aedbc3272888e48d6196b15796f2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the flag bits (last 3 bits) of every command byte.  <br /></td></tr>
 <tr class="separator:ab62aedbc3272888e48d6196b15796f2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9ddf05da5f3082448be9d9f8a2f1fc80" id="r_a9ddf05da5f3082448be9d9f8a2f1fc80"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ddf05da5f3082448be9d9f8a2f1fc80">setConstantDuty</a> (bool enable)</td></tr>
 <tr class="memdesc:a9ddf05da5f3082448be9d9f8a2f1fc80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables constant duty cycle padding.  <br /></td></tr>
@@ -157,6 +171,32 @@ Public Member Functions</h2></td></tr>
 <div class="textblock"><p>Driver for Data Over Power addressable LEDs. </p>
 <dl class="section note"><dt>Note</dt><dd>This library only supports ESP32 microcontrollers. </dd></dl>
 </div><h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="a9aaab7ca587ea9f266eb3aa2ac3f07ad" name="a9aaab7ca587ea9f266eb3aa2ac3f07ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9aaab7ca587ea9f266eb3aa2ac3f07ad">&#9670;&#160;</a></span>ChannelBits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07ad">DOPLED::ChannelBits</a> : uint8_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Color channel bits for <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a> and <a class="el" href="#a23fbb032cd831dd47416958e81c831df" title="Fills all pixels like fillChannels() and sets one pixel to white.">fillChannelsWithHead()</a>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a" name="a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a"></a>CHANNEL_RED&#160;</td><td class="fielddoc"><p>Red channel. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9aaab7ca587ea9f266eb3aa2ac3f07adad1c28c04919d1c8eab261c49128dd235" name="a9aaab7ca587ea9f266eb3aa2ac3f07adad1c28c04919d1c8eab261c49128dd235"></a>CHANNEL_GREEN&#160;</td><td class="fielddoc"><p>Green channel. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160" name="a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160"></a>CHANNEL_BLUE&#160;</td><td class="fielddoc"><p>Blue channel. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9aaab7ca587ea9f266eb3aa2ac3f07ada0ea45b91f9694d2a7be8d3cf2fc100df" name="a9aaab7ca587ea9f266eb3aa2ac3f07ada0ea45b91f9694d2a7be8d3cf2fc100df"></a>CHANNEL_WHITE&#160;</td><td class="fielddoc"><p>White channel (RGBW LEDs) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="a42e88fb9da053b4e9e0b774ce367c23c" name="a42e88fb9da053b4e9e0b774ce367c23c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a42e88fb9da053b4e9e0b774ce367c23c">&#9670;&#160;</a></span>ChannelMode</h2>
 
@@ -263,7 +303,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Creates a <a class="el" href="classDOPLED.html" title="Driver for Data Over Power addressable LEDs.">DOPLED</a> Object with a specific timebase and color channels. </p>
-<p>The timebase defines the width of each pulse. Different LEDs may tolerate different timings. Lower timings allow faster updates but may not work with all LEDs. Known RGBW strings (Minetom) use 50us.</p>
+<p>The timebase defines the width of each pulse. Different LEDs may tolerate different timings. Lower timings allow faster updates but may not work with all LEDs. Tested RGBW strings use 50us.</p>
 <p>RGBW LEDs take a 4th color byte for the white channel at the end of every set, fill and random fill command. RGBW strings also accept RGB commands.</p>
 <p>Ex: <a class="el" href="classDOPLED.html" title="Driver for Data Over Power addressable LEDs.">DOPLED</a> myString(LED_PIN, 50, DOPLED::RGBW);</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -373,6 +413,86 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
     <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
     <tr><td class="paramname">w</td><td>White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afb9497de641a6142cddee37b1a64d049" name="afb9497de641a6142cddee37b1a64d049"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb9497de641a6142cddee37b1a64d049">&#9670;&#160;</a></span>fillChannels()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DOPLED::fillChannels </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>channels</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fills all pixels with a fixed brightness color made of whole channels. </p>
+<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
+<p>Each channel is either off or on at a fixed medium brightness chosen by the LEDs, so only 15 colors are possible. Uses the LEDs' effect command (0x60), which the original controllers use for some built in effects.</p>
+<p>Ex: fillChannels(<a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a" title="Red channel.">DOPLED::CHANNEL_RED</a> | <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160" title="Blue channel.">DOPLED::CHANNEL_BLUE</a>) - set all pixels to purple.</p>
+<p>Ex: fillChannels(0) - turn all pixels off.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channels</td><td>Channels to turn on, a combination of ChannelBits. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a23fbb032cd831dd47416958e81c831df" name="a23fbb032cd831dd47416958e81c831df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23fbb032cd831dd47416958e81c831df">&#9670;&#160;</a></span>fillChannelsWithHead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DOPLED::fillChannelsWithHead </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>channels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>address</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>addressBits</em></span><span class="paramdefsep"> = </span><span class="paramdefval">8</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>mirror</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fills all pixels like <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a> and sets one pixel to white. </p>
+<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
+<p>All pixels show the channels color (see <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a>), except the pixel at the given address, which shows white. The LEDs do not animate on their own: send this command repeatedly with a changing address to move the white pixel. Uses the LEDs' effect command (0x60), which the original controllers use for a chase effect.</p>
+<p>The LEDs compare the lowest addressBits bits (4-8) of their own address with the head address. The default of 8 compares the full address and works on any string. Fewer bits are only needed for:</p>
+<ul>
+<li>Mirror: the address is counted down from 2^addressBits - 1. Use the fewest bits that cover the string, e.g. 5 bits (0-31) for 25 addresses, otherwise the mirrored address may not exist on the string.</li>
+<li>Wrapping: addresses that differ only in the higher bits light together. With 4 bits, a string with 25 addresses lights both address 5 and 21 (16 + 5) for address 5.</li>
+</ul>
+<p>Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 10) - blue string with a white pixel at address 10.</p>
+<p>Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 0, 5, true) - white pixel at address 31 (5 address bits cover addresses 0-31).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channels</td><td>Channels to turn on for all other pixels, a combination of ChannelBits. </td></tr>
+    <tr><td class="paramname">address</td><td>Address of the white pixel. Only the lowest addressBits bits are used. </td></tr>
+    <tr><td class="paramname">addressBits</td><td>Number of address bits the LEDs compare (4-8, clamped, default 8). </td></tr>
+    <tr><td class="paramname">mirror</td><td>Count the address down from the end of the address range (2^addressBits - 1 - address) instead of up from 0. </td></tr>
   </table>
   </dd>
 </dl>
@@ -547,7 +667,7 @@ Public Member Functions</h2></td></tr>
 <p>The LEDs are powered by the data line, so every packet dims them slightly. How much depends on the packet content: a '0' bit keeps the supply on for 1 timebase and a '1' bit for 3, but both switch it off for 1 timebase. When packets are sent back to back (e.g. while animating), the brightness therefore changes with the colors and addresses being sent.</p>
 <p>With padding enabled, the supply-on time after each packet is extended so every packet has the same on/off ratio (25:8, slightly above the worst case of an unpadded packet). All packets then dim the LEDs by the same amount (~24%) regardless of their content.</p>
 <p>For constant brightness, also keep sending packets when nothing changes (for example by re-sending the current colors), otherwise the LEDs get brighter whenever the line is idle. See example project ConstantBrightness.</p>
-<p>Padding makes packets longer: a padded set/write command always takes 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170. For RGBW LEDs: set/write 236, fill 170 and random fill 203. Disabled by default.</p>
+<p>Padding makes packets longer: a padded set/write command always takes 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170. For RGBW LEDs: set/write 236, fill 170 and random fill 203. Effect commands (fillChannels, fillChannelsWithHead) take 137. Disabled by default.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">enable</td><td>true to pad every packet to a constant duty cycle. </td></tr>
@@ -571,8 +691,13 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="section warning"><dt>Warning</dt><dd>Advanced functionality. Improper usage may cause undefined or undocumented behavior.</dd></dl>
-<p>Sets the last 3 bits of the command byte, which are configurable flags. It is not known what these flags do, but they are included for completeness.</p>
+
+<p>Sets the flag bits (last 3 bits) of every command byte. </p>
+<dl class="section warning"><dt>Warning</dt><dd>Not recommended for use. Non-zero flags appear to enable a high power mode that can overload the power supply if used improperly.</dd></dl>
+<p>The manufacturer labels these bits 'ele'. Their meaning is not documented; the behavior below is inferred from testing and reverse engineering.</p>
+<p>Any non-zero value (all bits appear to behave the same) appears to make every LED run at about twice its normal brightness and to roughly double the current drawn by the string, even when all LEDs are off. The mode appears to be global: all LEDs take it from the most recent valid command, even one addressed to other LEDs, and keep it until a command with different flags is received.</p>
+<p>If the power supply is not rated for the extra current, it can be overloaded and the string may stop responding until it is powered off.</p>
+<p>The original controllers use a factory set value, 0 on tested units. On some strings the flags have no visible effect.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">flagByte</td><td>3-bit value containing the flags to use. </td></tr>

@@ -112,182 +112,201 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23ca60502185cb45434617169d22badb4f62">   35</a></span>        <a class="code hl_enumvalue" href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23ca60502185cb45434617169d22badb4f62">RGBW</a>, </div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    };</div>
 </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_function" href="classDOPLED.html#a22831951c123906e2b27af5e442304b8">DOPLED</a>(uint8_t pin, uint8_t timeBase_us);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_function" href="classDOPLED.html#a22831951c123906e2b27af5e442304b8">DOPLED</a>(uint8_t pin);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_function" href="classDOPLED.html#a22831951c123906e2b27af5e442304b8">DOPLED</a>(uint8_t pin, uint8_t timeBase_us, <a class="code hl_enumeration" href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23c">ChannelMode</a> channels);</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#af2d8657c51d0a063b70600ea395fd2c4">begin</a>();</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a786340b6df36973f242a9a13694882b7">end</a>();</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a9eb78f7c7d1d5f6bf44f5e32ac7a3510">sendRaw</a>(uint8_t *data, <span class="keywordtype">size_t</span> size);</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#ac24c138f3efc322e467863d9c5572c9c">fillMatchingAddresses</a>(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#aa312a585dd584bcb7caceadaf831461f">writePixel</a>(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a953a4b28e7aa632a9bf1a6d42542de9d">fillAll</a>(uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a1a64fc8a6b799f8331e7c402c613332b">fillRandomGroups</a>(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#ab62aedbc3272888e48d6196b15796f2b">setFlags</a>(uint8_t flagByte);</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a9ddf05da5f3082448be9d9f8a2f1fc80">setConstantDuty</a>(<span class="keywordtype">bool</span> enable);</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classDOPLED.html#a60cb5fd9820d818777e424d534e1884d">transmitDone</a>();</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <a class="code hl_function" href="classDOPLED.html#a3cbb3351122f38370af63de32fb523a7">~DOPLED</a>();</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> RMT_RESOLUTION_HZ = 1000000;</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> RMT_TICK_US = (RMT_RESOLUTION_HZ / 1000000);</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> DEFAULT_TIMING_BASE_US = 70;</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> T0L = 1 * RMT_TICK_US;</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> T0H = 1 * RMT_TICK_US;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> T1L = 1 * RMT_TICK_US;</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> T1H = 3 * RMT_TICK_US;</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> PRE_PKT_L = 1 * RMT_TICK_US;</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> INTER_PKT_H = 7 * RMT_TICK_US;</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="comment">// constant duty padding: supply-on time / supply-off time of every padded packet.</span></div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="comment">// Worst case unpadded ratios are 3.08 (set, all ones), 3.10 (random fill) and 3.12 (fill),</span></div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="comment">// so 25/8 = 3.125 is reachable for every packet by only extending the inter packet gap.</span></div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="comment">// RGBW packets (one byte longer) have worst cases of 3.07, 3.08 and 3.10.</span></div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> PAD_RATIO_NUM = 25;</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> PAD_RATIO_DEN = 8;</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="comment">// maximum duration of one half of an RMT symbol (15 bit field)</span></div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> RMT_DURATION_MAX = 32767;</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> timebase;</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keywordtype">bool</span> _constantDuty = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <a class="code hl_enumeration" href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23c">ChannelMode</a> _channels = <a class="code hl_enumvalue" href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23ca9af0c779a4b9078fee6e3425eeed110e">RGB</a>;</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span> </div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    <span class="keywordtype">void</span> setInterPacketGap(<span class="keyword">const</span> uint8_t *data, <span class="keywordtype">size_t</span> size);</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    uint8_t _setCommand = 0b00110000;</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    uint8_t _fillCommand = 0b00011000;</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    uint8_t _randFillCommand = 0b01001000;</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> </div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keyword">struct </span>dopled_encoder_t</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    {</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        rmt_encoder_t base;</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        rmt_encoder_t *bytes_encoder;</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        rmt_encoder_t *copy_encoder;</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        <span class="keywordtype">int</span> state;</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        rmt_symbol_word_t leading_symbol;</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        rmt_symbol_word_t ending_symbol;</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    };</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    uint8_t _pin;</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keywordtype">bool</span> _initialized = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <span class="keywordtype">bool</span> _txDone = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    rmt_channel_handle_t led_chan = NULL;</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    rmt_encoder_handle_t dopled_encoder = NULL;</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    rmt_transmit_config_t tx_config;</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="keyword">static</span> <span class="keywordtype">size_t</span> rmt_encode_dopled(</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        rmt_encoder_t *encoder,</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        rmt_channel_handle_t channel,</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <span class="keyword">const</span> <span class="keywordtype">void</span> *primary_data,</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <span class="keywordtype">size_t</span> data_size,</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        rmt_encode_state_t *ret_state)</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    {</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        dopled_encoder_t *led_encoder = __containerof(encoder, dopled_encoder_t, base);</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        rmt_encoder_handle_t bytes_encoder = led_encoder-&gt;bytes_encoder;</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        rmt_encoder_handle_t copy_encoder = led_encoder-&gt;copy_encoder;</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        rmt_encode_state_t session_state = RMT_ENCODING_RESET;</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        rmt_encode_state_t state = RMT_ENCODING_RESET;</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        <span class="keywordtype">size_t</span> encoded_symbols = 0;</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        <span class="keywordflow">switch</span> (led_encoder-&gt;state)</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        {</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        <span class="keywordflow">case</span> 0: <span class="comment">// leading symbol</span></div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>            encoded_symbols += copy_encoder-&gt;encode(</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>                copy_encoder,</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>                channel,</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>                &amp;led_encoder-&gt;leading_symbol,</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>                <span class="keyword">sizeof</span>(rmt_symbol_word_t),</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>                &amp;session_state);</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_COMPLETE)</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>            {</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>                led_encoder-&gt;state = 1; <span class="comment">// we can only switch to the next state when the current encoder finished</span></div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>            }</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_MEM_FULL)</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>            {</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>                state = RMT_ENCODING_MEM_FULL;</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>                <span class="keywordflow">goto</span> out; <span class="comment">// yield if there is no free space to put other encoding artifacts</span></div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>            }</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>        <span class="comment">// fall-through</span></div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>        <span class="keywordflow">case</span> 1: <span class="comment">// send data</span></div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>            encoded_symbols += bytes_encoder-&gt;encode(bytes_encoder, channel, primary_data, data_size, &amp;session_state);</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_COMPLETE)</div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>            {</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>                led_encoder-&gt;state = 2; <span class="comment">// switch to next state when current encoding session finished</span></div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>            }</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_MEM_FULL)</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>            {</div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>                state = RMT_ENCODING_MEM_FULL;</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>                <span class="keywordflow">goto</span> out; <span class="comment">// yield if there is no free space to put other encoding artifacts</span></div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>            }</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        <span class="comment">// fall-through</span></div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        <span class="keywordflow">case</span> 2: <span class="comment">// send reset code</span></div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>            encoded_symbols += copy_encoder-&gt;encode(</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>                copy_encoder,</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>                channel,</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>                &amp;led_encoder-&gt;ending_symbol,</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>                <span class="keyword">sizeof</span>(rmt_symbol_word_t),</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>                &amp;session_state);</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_COMPLETE)</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>            {</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>                led_encoder-&gt;state = RMT_ENCODING_RESET; <span class="comment">// back to the initial encoding session</span></div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>                state = RMT_ENCODING_COMPLETE;           <span class="comment">// telling the caller the encoding has finished</span></div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>            }</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_MEM_FULL)</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>            {</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>                state = RMT_ENCODING_MEM_FULL;</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>                <span class="keywordflow">goto</span> out; <span class="comment">// yield if there is no free space to put other encoding artifacts</span></div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>            }</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        }</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    out:</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>        *ret_state = state;</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        <span class="keywordflow">return</span> encoded_symbols;</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    }</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="keyword">static</span> esp_err_t rmt_del_dopled_encoder(rmt_encoder_t *encoder)</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    {</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        dopled_encoder_t *led_encoder = __containerof(encoder, dopled_encoder_t, base);</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        rmt_del_encoder(led_encoder-&gt;bytes_encoder);</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        rmt_del_encoder(led_encoder-&gt;copy_encoder);</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        free(led_encoder);</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        <span class="keywordflow">return</span> ESP_OK;</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    }</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <span class="keyword">static</span> esp_err_t rmt_dopled_encoder_reset(rmt_encoder_t *encoder)</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    {</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        dopled_encoder_t *led_encoder = __containerof(encoder, dopled_encoder_t, base);</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>        rmt_encoder_reset(led_encoder-&gt;bytes_encoder);</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        rmt_encoder_reset(led_encoder-&gt;copy_encoder);</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        led_encoder-&gt;state = RMT_ENCODING_RESET;</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="keywordflow">return</span> ESP_OK;</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    }</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span> </div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    esp_err_t rmt_new_dopled_encoder(rmt_encoder_handle_t *ret_encoder);</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span> </div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    <span class="keyword">friend</span> <span class="keywordtype">bool</span> dopled_tx_done_callback(</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        rmt_channel_handle_t,</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        <span class="keyword">const</span> rmt_tx_done_event_data_t *,</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        <span class="keywordtype">void</span> *);</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>};</div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ad">   40</a></span>    <span class="keyword">enum</span> <a class="code hl_enumeration" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ad">ChannelBits</a> : uint8_t</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a">   42</a></span>        <a class="code hl_enumvalue" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a">CHANNEL_RED</a> = 0b1000,   </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07adad1c28c04919d1c8eab261c49128dd235">   43</a></span>        <a class="code hl_enumvalue" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07adad1c28c04919d1c8eab261c49128dd235">CHANNEL_GREEN</a> = 0b0100, </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160">   44</a></span>        <a class="code hl_enumvalue" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160">CHANNEL_BLUE</a> = 0b0010,  </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ada0ea45b91f9694d2a7be8d3cf2fc100df">   45</a></span>        <a class="code hl_enumvalue" href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ada0ea45b91f9694d2a7be8d3cf2fc100df">CHANNEL_WHITE</a> = 0b0001, </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    };</div>
 </div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span> </div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_function" href="classDOPLED.html#a22831951c123906e2b27af5e442304b8">DOPLED</a>(uint8_t pin, uint8_t timeBase_us);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_function" href="classDOPLED.html#a22831951c123906e2b27af5e442304b8">DOPLED</a>(uint8_t pin);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_function" href="classDOPLED.html#a22831951c123906e2b27af5e442304b8">DOPLED</a>(uint8_t pin, uint8_t timeBase_us, <a class="code hl_enumeration" href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23c">ChannelMode</a> channels);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#af2d8657c51d0a063b70600ea395fd2c4">begin</a>();</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a786340b6df36973f242a9a13694882b7">end</a>();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a9eb78f7c7d1d5f6bf44f5e32ac7a3510">sendRaw</a>(uint8_t *data, <span class="keywordtype">size_t</span> size);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#ac24c138f3efc322e467863d9c5572c9c">fillMatchingAddresses</a>(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#aa312a585dd584bcb7caceadaf831461f">writePixel</a>(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a953a4b28e7aa632a9bf1a6d42542de9d">fillAll</a>(uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a1a64fc8a6b799f8331e7c402c613332b">fillRandomGroups</a>(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#afb9497de641a6142cddee37b1a64d049">fillChannels</a>(uint8_t channels);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a23fbb032cd831dd47416958e81c831df">fillChannelsWithHead</a>(uint8_t channels, uint8_t address, uint8_t addressBits = 8, <span class="keywordtype">bool</span> mirror = <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#ab62aedbc3272888e48d6196b15796f2b">setFlags</a>(uint8_t flagByte);</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classDOPLED.html#a9ddf05da5f3082448be9d9f8a2f1fc80">setConstantDuty</a>(<span class="keywordtype">bool</span> enable);</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classDOPLED.html#a60cb5fd9820d818777e424d534e1884d">transmitDone</a>();</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <a class="code hl_function" href="classDOPLED.html#a3cbb3351122f38370af63de32fb523a7">~DOPLED</a>();</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span> </div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> RMT_RESOLUTION_HZ = 1000000;</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> RMT_TICK_US = (RMT_RESOLUTION_HZ / 1000000);</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> DEFAULT_TIMING_BASE_US = 70;</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span> </div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> T0L = 1 * RMT_TICK_US;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> T0H = 1 * RMT_TICK_US;</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> T1L = 1 * RMT_TICK_US;</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> T1H = 3 * RMT_TICK_US;</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> PRE_PKT_L = 1 * RMT_TICK_US;</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> INTER_PKT_H = 7 * RMT_TICK_US;</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <span class="comment">// constant duty padding: supply-on time / supply-off time of every padded packet.</span></div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="comment">// Worst case unpadded ratios are 3.08 (set, all ones), 3.10 (random fill) and 3.12 (fill),</span></div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="comment">// so 25/8 = 3.125 is reachable for every packet by only extending the inter packet gap.</span></div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="comment">// RGBW packets (one byte longer) have worst cases of 3.07, 3.08 and 3.10.</span></div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> PAD_RATIO_NUM = 25;</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> PAD_RATIO_DEN = 8;</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    <span class="comment">// maximum duration of one half of an RMT symbol (15 bit field)</span></div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> RMT_DURATION_MAX = 32767;</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span> </div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> timebase;</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    <span class="keywordtype">bool</span> _constantDuty = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <a class="code hl_enumeration" href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23c">ChannelMode</a> _channels = <a class="code hl_enumvalue" href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23ca9af0c779a4b9078fee6e3425eeed110e">RGB</a>;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordtype">void</span> setInterPacketGap(<span class="keyword">const</span> uint8_t *data, <span class="keywordtype">size_t</span> size);</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> </div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    uint8_t _setCommand = 0b00110000;</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    uint8_t _fillCommand = 0b00011000;</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    uint8_t _randFillCommand = 0b01001000;</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    uint8_t _effectCommand = 0b01100000;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keyword">struct </span>dopled_encoder_t</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    {</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>        rmt_encoder_t base;</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        rmt_encoder_t *bytes_encoder;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        rmt_encoder_t *copy_encoder;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        <span class="keywordtype">int</span> state;</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span> </div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        rmt_symbol_word_t leading_symbol;</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        rmt_symbol_word_t ending_symbol;</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    };</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span> </div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    uint8_t _pin;</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    <span class="keywordtype">bool</span> _initialized = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="keywordtype">bool</span> _txDone = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    rmt_channel_handle_t led_chan = NULL;</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    rmt_encoder_handle_t dopled_encoder = NULL;</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    rmt_transmit_config_t tx_config;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span> </div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    <span class="keyword">static</span> <span class="keywordtype">size_t</span> rmt_encode_dopled(</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        rmt_encoder_t *encoder,</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        rmt_channel_handle_t channel,</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        <span class="keyword">const</span> <span class="keywordtype">void</span> *primary_data,</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        <span class="keywordtype">size_t</span> data_size,</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        rmt_encode_state_t *ret_state)</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    {</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        dopled_encoder_t *led_encoder = __containerof(encoder, dopled_encoder_t, base);</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        rmt_encoder_handle_t bytes_encoder = led_encoder-&gt;bytes_encoder;</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        rmt_encoder_handle_t copy_encoder = led_encoder-&gt;copy_encoder;</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        rmt_encode_state_t session_state = RMT_ENCODING_RESET;</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        rmt_encode_state_t state = RMT_ENCODING_RESET;</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <span class="keywordtype">size_t</span> encoded_symbols = 0;</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        <span class="keywordflow">switch</span> (led_encoder-&gt;state)</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        {</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        <span class="keywordflow">case</span> 0: <span class="comment">// leading symbol</span></div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>            encoded_symbols += copy_encoder-&gt;encode(</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>                copy_encoder,</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>                channel,</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>                &amp;led_encoder-&gt;leading_symbol,</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>                <span class="keyword">sizeof</span>(rmt_symbol_word_t),</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>                &amp;session_state);</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_COMPLETE)</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>            {</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>                led_encoder-&gt;state = 1; <span class="comment">// we can only switch to the next state when the current encoder finished</span></div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>            }</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_MEM_FULL)</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>            {</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>                state = RMT_ENCODING_MEM_FULL;</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>                <span class="keywordflow">goto</span> out; <span class="comment">// yield if there is no free space to put other encoding artifacts</span></div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>            }</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>        <span class="comment">// fall-through</span></div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>        <span class="keywordflow">case</span> 1: <span class="comment">// send data</span></div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>            encoded_symbols += bytes_encoder-&gt;encode(bytes_encoder, channel, primary_data, data_size, &amp;session_state);</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_COMPLETE)</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>            {</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>                led_encoder-&gt;state = 2; <span class="comment">// switch to next state when current encoding session finished</span></div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>            }</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_MEM_FULL)</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>            {</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>                state = RMT_ENCODING_MEM_FULL;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>                <span class="keywordflow">goto</span> out; <span class="comment">// yield if there is no free space to put other encoding artifacts</span></div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>            }</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        <span class="comment">// fall-through</span></div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>        <span class="keywordflow">case</span> 2: <span class="comment">// send reset code</span></div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>            encoded_symbols += copy_encoder-&gt;encode(</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>                copy_encoder,</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>                channel,</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>                &amp;led_encoder-&gt;ending_symbol,</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>                <span class="keyword">sizeof</span>(rmt_symbol_word_t),</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>                &amp;session_state);</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_COMPLETE)</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>            {</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>                led_encoder-&gt;state = RMT_ENCODING_RESET; <span class="comment">// back to the initial encoding session</span></div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>                state = RMT_ENCODING_COMPLETE;           <span class="comment">// telling the caller the encoding has finished</span></div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>            }</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>            <span class="keywordflow">if</span> (session_state &amp; RMT_ENCODING_MEM_FULL)</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>            {</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>                state = RMT_ENCODING_MEM_FULL;</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>                <span class="keywordflow">goto</span> out; <span class="comment">// yield if there is no free space to put other encoding artifacts</span></div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>            }</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>        }</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    out:</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>        *ret_state = state;</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>        <span class="keywordflow">return</span> encoded_symbols;</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    }</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span> </div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    <span class="keyword">static</span> esp_err_t rmt_del_dopled_encoder(rmt_encoder_t *encoder)</div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>    {</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>        dopled_encoder_t *led_encoder = __containerof(encoder, dopled_encoder_t, base);</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>        rmt_del_encoder(led_encoder-&gt;bytes_encoder);</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>        rmt_del_encoder(led_encoder-&gt;copy_encoder);</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>        free(led_encoder);</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>        <span class="keywordflow">return</span> ESP_OK;</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    }</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span> </div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    <span class="keyword">static</span> esp_err_t rmt_dopled_encoder_reset(rmt_encoder_t *encoder)</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    {</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>        dopled_encoder_t *led_encoder = __containerof(encoder, dopled_encoder_t, base);</div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>        rmt_encoder_reset(led_encoder-&gt;bytes_encoder);</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>        rmt_encoder_reset(led_encoder-&gt;copy_encoder);</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>        led_encoder-&gt;state = RMT_ENCODING_RESET;</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>        <span class="keywordflow">return</span> ESP_OK;</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>    }</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span> </div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    esp_err_t rmt_new_dopled_encoder(rmt_encoder_handle_t *ret_encoder);</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span> </div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>    <span class="keyword">friend</span> <span class="keywordtype">bool</span> dopled_tx_done_callback(</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>        rmt_channel_handle_t,</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>        <span class="keyword">const</span> rmt_tx_done_event_data_t *,</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        <span class="keywordtype">void</span> *);</div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>};</div>
+</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span> </div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassDOPLED_html"><div class="ttname"><a href="classDOPLED.html">DOPLED</a></div><div class="ttdoc">Driver for Data Over Power addressable LEDs.</div><div class="ttdef"><b>Definition</b> DOPLED.h:27</div></div>
 <div class="ttc" id="aclassDOPLED_html_a1a64fc8a6b799f8331e7c402c613332b"><div class="ttname"><a href="classDOPLED.html#a1a64fc8a6b799f8331e7c402c613332b">DOPLED::fillRandomGroups</a></div><div class="ttdeci">void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</div><div class="ttdoc">Creates random groups and sets them to a specific color.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:206</div></div>
 <div class="ttc" id="aclassDOPLED_html_a22831951c123906e2b27af5e442304b8"><div class="ttname"><a href="classDOPLED.html#a22831951c123906e2b27af5e442304b8">DOPLED::DOPLED</a></div><div class="ttdeci">DOPLED(uint8_t pin, uint8_t timeBase_us)</div><div class="ttdoc">Creates a DOPLED Object with a specific timebase.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:27</div></div>
-<div class="ttc" id="aclassDOPLED_html_a3cbb3351122f38370af63de32fb523a7"><div class="ttname"><a href="classDOPLED.html#a3cbb3351122f38370af63de32fb523a7">DOPLED::~DOPLED</a></div><div class="ttdeci">~DOPLED()</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:275</div></div>
+<div class="ttc" id="aclassDOPLED_html_a23fbb032cd831dd47416958e81c831df"><div class="ttname"><a href="classDOPLED.html#a23fbb032cd831dd47416958e81c831df">DOPLED::fillChannelsWithHead</a></div><div class="ttdeci">void fillChannelsWithHead(uint8_t channels, uint8_t address, uint8_t addressBits=8, bool mirror=false)</div><div class="ttdoc">Fills all pixels like fillChannels() and sets one pixel to white.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:230</div></div>
+<div class="ttc" id="aclassDOPLED_html_a3cbb3351122f38370af63de32fb523a7"><div class="ttname"><a href="classDOPLED.html#a3cbb3351122f38370af63de32fb523a7">DOPLED::~DOPLED</a></div><div class="ttdeci">~DOPLED()</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:306</div></div>
 <div class="ttc" id="aclassDOPLED_html_a42e88fb9da053b4e9e0b774ce367c23c"><div class="ttname"><a href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23c">DOPLED::ChannelMode</a></div><div class="ttdeci">ChannelMode</div><div class="ttdoc">Color channels of the LEDs.</div><div class="ttdef"><b>Definition</b> DOPLED.h:33</div></div>
 <div class="ttc" id="aclassDOPLED_html_a42e88fb9da053b4e9e0b774ce367c23ca60502185cb45434617169d22badb4f62"><div class="ttname"><a href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23ca60502185cb45434617169d22badb4f62">DOPLED::RGBW</a></div><div class="ttdeci">@ RGBW</div><div class="ttdoc">Red, green, blue and white: color commands send a 4th byte for white.</div><div class="ttdef"><b>Definition</b> DOPLED.h:35</div></div>
 <div class="ttc" id="aclassDOPLED_html_a42e88fb9da053b4e9e0b774ce367c23ca9af0c779a4b9078fee6e3425eeed110e"><div class="ttname"><a href="classDOPLED.html#a42e88fb9da053b4e9e0b774ce367c23ca9af0c779a4b9078fee6e3425eeed110e">DOPLED::RGB</a></div><div class="ttdeci">@ RGB</div><div class="ttdoc">Red, green and blue: color commands send 3 color bytes.</div><div class="ttdef"><b>Definition</b> DOPLED.h:34</div></div>
-<div class="ttc" id="aclassDOPLED_html_a60cb5fd9820d818777e424d534e1884d"><div class="ttname"><a href="classDOPLED.html#a60cb5fd9820d818777e424d534e1884d">DOPLED::transmitDone</a></div><div class="ttdeci">bool transmitDone()</div><div class="ttdoc">Checks if the previous transmission has completed.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:270</div></div>
+<div class="ttc" id="aclassDOPLED_html_a60cb5fd9820d818777e424d534e1884d"><div class="ttname"><a href="classDOPLED.html#a60cb5fd9820d818777e424d534e1884d">DOPLED::transmitDone</a></div><div class="ttdeci">bool transmitDone()</div><div class="ttdoc">Checks if the previous transmission has completed.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:301</div></div>
 <div class="ttc" id="aclassDOPLED_html_a786340b6df36973f242a9a13694882b7"><div class="ttname"><a href="classDOPLED.html#a786340b6df36973f242a9a13694882b7">DOPLED::end</a></div><div class="ttdeci">void end()</div><div class="ttdoc">Disables the ESP32's RMT output and set the pin LOW.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:130</div></div>
 <div class="ttc" id="aclassDOPLED_html_a953a4b28e7aa632a9bf1a6d42542de9d"><div class="ttname"><a href="classDOPLED.html#a953a4b28e7aa632a9bf1a6d42542de9d">DOPLED::fillAll</a></div><div class="ttdeci">void fillAll(uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</div><div class="ttdoc">Fills all pixels with a specific color.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:194</div></div>
-<div class="ttc" id="aclassDOPLED_html_a9ddf05da5f3082448be9d9f8a2f1fc80"><div class="ttname"><a href="classDOPLED.html#a9ddf05da5f3082448be9d9f8a2f1fc80">DOPLED::setConstantDuty</a></div><div class="ttdeci">void setConstantDuty(bool enable)</div><div class="ttdoc">Enables or disables constant duty cycle padding.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:226</div></div>
+<div class="ttc" id="aclassDOPLED_html_a9aaab7ca587ea9f266eb3aa2ac3f07ad"><div class="ttname"><a href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ad">DOPLED::ChannelBits</a></div><div class="ttdeci">ChannelBits</div><div class="ttdoc">Color channel bits for fillChannels() and fillChannelsWithHead().</div><div class="ttdef"><b>Definition</b> DOPLED.h:41</div></div>
+<div class="ttc" id="aclassDOPLED_html_a9aaab7ca587ea9f266eb3aa2ac3f07ada0ea45b91f9694d2a7be8d3cf2fc100df"><div class="ttname"><a href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ada0ea45b91f9694d2a7be8d3cf2fc100df">DOPLED::CHANNEL_WHITE</a></div><div class="ttdeci">@ CHANNEL_WHITE</div><div class="ttdoc">White channel (RGBW LEDs)</div><div class="ttdef"><b>Definition</b> DOPLED.h:45</div></div>
+<div class="ttc" id="aclassDOPLED_html_a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a"><div class="ttname"><a href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a">DOPLED::CHANNEL_RED</a></div><div class="ttdeci">@ CHANNEL_RED</div><div class="ttdoc">Red channel.</div><div class="ttdef"><b>Definition</b> DOPLED.h:42</div></div>
+<div class="ttc" id="aclassDOPLED_html_a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160"><div class="ttname"><a href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160">DOPLED::CHANNEL_BLUE</a></div><div class="ttdeci">@ CHANNEL_BLUE</div><div class="ttdoc">Blue channel.</div><div class="ttdef"><b>Definition</b> DOPLED.h:44</div></div>
+<div class="ttc" id="aclassDOPLED_html_a9aaab7ca587ea9f266eb3aa2ac3f07adad1c28c04919d1c8eab261c49128dd235"><div class="ttname"><a href="classDOPLED.html#a9aaab7ca587ea9f266eb3aa2ac3f07adad1c28c04919d1c8eab261c49128dd235">DOPLED::CHANNEL_GREEN</a></div><div class="ttdeci">@ CHANNEL_GREEN</div><div class="ttdoc">Green channel.</div><div class="ttdef"><b>Definition</b> DOPLED.h:43</div></div>
+<div class="ttc" id="aclassDOPLED_html_a9ddf05da5f3082448be9d9f8a2f1fc80"><div class="ttname"><a href="classDOPLED.html#a9ddf05da5f3082448be9d9f8a2f1fc80">DOPLED::setConstantDuty</a></div><div class="ttdeci">void setConstantDuty(bool enable)</div><div class="ttdoc">Enables or disables constant duty cycle padding.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:257</div></div>
 <div class="ttc" id="aclassDOPLED_html_a9eb78f7c7d1d5f6bf44f5e32ac7a3510"><div class="ttname"><a href="classDOPLED.html#a9eb78f7c7d1d5f6bf44f5e32ac7a3510">DOPLED::sendRaw</a></div><div class="ttdeci">void sendRaw(uint8_t *data, size_t size)</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:151</div></div>
 <div class="ttc" id="aclassDOPLED_html_aa312a585dd584bcb7caceadaf831461f"><div class="ttname"><a href="classDOPLED.html#aa312a585dd584bcb7caceadaf831461f">DOPLED::writePixel</a></div><div class="ttdeci">void writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</div><div class="ttdoc">Sets a specific pixel to a specific color.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:189</div></div>
-<div class="ttc" id="aclassDOPLED_html_ab62aedbc3272888e48d6196b15796f2b"><div class="ttname"><a href="classDOPLED.html#ab62aedbc3272888e48d6196b15796f2b">DOPLED::setFlags</a></div><div class="ttdeci">void setFlags(uint8_t flagByte)</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:219</div></div>
+<div class="ttc" id="aclassDOPLED_html_ab62aedbc3272888e48d6196b15796f2b"><div class="ttname"><a href="classDOPLED.html#ab62aedbc3272888e48d6196b15796f2b">DOPLED::setFlags</a></div><div class="ttdeci">void setFlags(uint8_t flagByte)</div><div class="ttdoc">Sets the flag bits (last 3 bits) of every command byte.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:249</div></div>
 <div class="ttc" id="aclassDOPLED_html_ac24c138f3efc322e467863d9c5572c9c"><div class="ttname"><a href="classDOPLED.html#ac24c138f3efc322e467863d9c5572c9c">DOPLED::fillMatchingAddresses</a></div><div class="ttdeci">void fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:174</div></div>
 <div class="ttc" id="aclassDOPLED_html_af2d8657c51d0a063b70600ea395fd2c4"><div class="ttname"><a href="classDOPLED.html#af2d8657c51d0a063b70600ea395fd2c4">DOPLED::begin</a></div><div class="ttdeci">void begin()</div><div class="ttdoc">Enables the ESP32's RMT output.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:118</div></div>
+<div class="ttc" id="aclassDOPLED_html_afb9497de641a6142cddee37b1a64d049"><div class="ttname"><a href="classDOPLED.html#afb9497de641a6142cddee37b1a64d049">DOPLED::fillChannels</a></div><div class="ttdeci">void fillChannels(uint8_t channels)</div><div class="ttdoc">Fills all pixels with a fixed brightness color made of whole channels.</div><div class="ttdef"><b>Definition</b> DOPLED.cpp:219</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
