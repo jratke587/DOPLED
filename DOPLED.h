@@ -217,23 +217,31 @@ public:
      * white pixel. Uses the LEDs' effect command (0x60), which the original
      * controllers use for a chase effect.
      *
-     * This command does not carry a full 8-bit address. Each LED compares only
-     * the lowest addressBits bits (4-8) of its own address with the head
-     * address, so addresses that differ only in the higher bits light together.
-     * Use enough bits to cover every address of the string: with 4 bits, a
-     * string with 25 addresses lights both address 5 and 21 (16 + 5) for
-     * address 5. With 5 bits (0-31) every address is unique.
+     * The LEDs compare the lowest addressBits bits (4-8) of their own address
+     * with the head address. The default of 8 compares the full address and
+     * works on any string. Fewer bits are only needed for:
      *
-     * Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 10, 5) - blue string with
-     * a white pixel at address 10 (5 address bits cover addresses 0-31).
+     * - Mirror: the address is counted down from 2^addressBits - 1. Use the
+     *   fewest bits that cover the string, e.g. 5 bits (0-31) for 25 addresses,
+     *   otherwise the mirrored address may not exist on the string.
+     *
+     * - Wrapping: addresses that differ only in the higher bits light together.
+     *   With 4 bits, a string with 25 addresses lights both address 5 and 21
+     *   (16 + 5) for address 5.
+     *
+     * Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 10) - blue string with
+     * a white pixel at address 10.
+     *
+     * Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 0, 5, true) - white pixel
+     * at address 31 (5 address bits cover addresses 0-31).
      *
      * @param channels Channels to turn on for all other pixels, a combination of ChannelBits.
      * @param address Address of the white pixel. Only the lowest addressBits bits are used.
-     * @param addressBits Number of address bits the LEDs compare (4-8, clamped).
+     * @param addressBits Number of address bits the LEDs compare (4-8, clamped, default 8).
      * @param mirror Count the address down from the end of the address range
      *               (2^addressBits - 1 - address) instead of up from 0.
      */
-    void fillChannelsWithHead(uint8_t channels, uint8_t address, uint8_t addressBits, bool mirror = false);
+    void fillChannelsWithHead(uint8_t channels, uint8_t address, uint8_t addressBits = 8, bool mirror = false);
     /**
      * @brief Sets the flag bits (last 3 bits) of every command byte.
      *
