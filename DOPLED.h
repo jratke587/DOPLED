@@ -117,13 +117,9 @@ public:
      * @param r Red value (0-255)
      * @param g Green value (0-255)
      * @param b Blue value (0-255)
-     * @param w White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs.
-     *          Without w, RGBW LEDs get white = 0.
+     * @param w White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs.
      */
-    ///@{
-    void fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b);
-    void fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
-    ///@}
+    void fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);
     /**
      * @brief Sets a specific pixel to a specific color.
      *
@@ -134,13 +130,9 @@ public:
      * @param r Red value (0-255)
      * @param g Green value (0-255)
      * @param b Blue value (0-255)
-     * @param w White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs.
-     *          Without w, RGBW LEDs get white = 0.
+     * @param w White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs.
      */
-    ///@{
-    void writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b);
-    void writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
-    ///@}
+    void writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);
     /**
      * @brief Fills all pixels with a specific color.
      *
@@ -150,13 +142,9 @@ public:
      * @param r Red value (0-255)
      * @param g Green value (0-255)
      * @param b Blue value (0-255)
-     * @param w White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs.
-     *          Without w, RGBW LEDs get white = 0.
+     * @param w White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs.
      */
-    ///@{
-    void fillAll(uint8_t r, uint8_t g, uint8_t b);
-    void fillAll(uint8_t r, uint8_t g, uint8_t b, uint8_t w);
-    ///@}
+    void fillAll(uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);
     /**
      * @brief Creates random groups and sets them to a specific color.
      *
@@ -185,13 +173,9 @@ public:
      * @param r Red value (0-255)
      * @param g Green value (0-255)
      * @param b Blue value (0-255)
-     * @param w White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs.
-     *          Without w, RGBW LEDs get white = 0.
+     * @param w White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs.
      */
-    ///@{
-    void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b);
-    void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
-    ///@}
+    void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);
     /**
      * @warning Advanced functionality.
      * Improper usage may cause undefined or undocumented behavior.

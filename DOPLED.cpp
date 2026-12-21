@@ -171,11 +171,6 @@ void DOPLED::sendRaw(uint8_t *data, size_t size)
       &tx_config));
 }
 
-void DOPLED::fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b)
-{
-  fillMatchingAddresses(mask, address, r, g, b, 0);
-};
-
 void DOPLED::fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)
 {
   uint8_t pkt[7];
@@ -191,19 +186,9 @@ void DOPLED::fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uin
   sendRaw(pkt, _channels == RGBW ? 7 : 6);
 };
 
-void DOPLED::writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b)
-{
-  fillMatchingAddresses(0xFF, address, r, g, b, 0);
-};
-
 void DOPLED::writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)
 {
   fillMatchingAddresses(0xFF, address, r, g, b, w);
-};
-
-void DOPLED::fillAll(uint8_t r, uint8_t g, uint8_t b)
-{
-  fillAll(r, g, b, 0);
 };
 
 void DOPLED::fillAll(uint8_t r, uint8_t g, uint8_t b, uint8_t w)
@@ -216,11 +201,6 @@ void DOPLED::fillAll(uint8_t r, uint8_t g, uint8_t b, uint8_t w)
   pkt[4] = w;
 
   sendRaw(pkt, _channels == RGBW ? 5 : 4);
-};
-
-void DOPLED::fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b)
-{
-  fillRandomGroups(mask, address, r, g, b, 0);
 };
 
 void DOPLED::fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)
