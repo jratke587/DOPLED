@@ -124,6 +124,14 @@ void DOPLED::begin()
   tx_config.flags.eot_level = 1;
 
   ESP_ERROR_CHECK(rmt_enable(led_chan));
+
+  // The output stays LOW until the first transmission, so the LEDs are unpowered
+  // and would miss the first packet. Send a packet the LEDs ignore (its command
+  // bits do not match their complement) so the output is held HIGH afterwards
+  // and the LEDs power up before real data is sent.
+  static const uint8_t ignored = 0x00;
+  ESP_ERROR_CHECK(rmt_transmit(led_chan, dopled_encoder, &ignored, sizeof(ignored), &tx_config));
+
   _initialized = true;
 }
 
@@ -144,6 +152,8 @@ void DOPLED::end()
   };
   rmt_transmit(led_chan, dopled_encoder, &low_symbol, sizeof(low_symbol), &tx_config);
 
+  // Let it finish: disabling the channel mid-transmission can leave the output HIGH
+  ESP_ERROR_CHECK(rmt_tx_wait_all_done(led_chan, portMAX_DELAY));
   ESP_ERROR_CHECK(rmt_disable(led_chan));
   _initialized = false;
 }
