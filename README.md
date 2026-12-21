@@ -25,6 +25,11 @@ There are 4 ways to control these LEDS:
 
 These LEDs use a very slow protocol (up to 14ms per command), so addressing in groups is important for smooth effects.
 
+## Constant Brightness
+The LEDs are powered by the data line, so sending data dims them slightly. Each bit switches the power off for the same amount of time, but a '1' bit keeps it on 3 times longer than a '0' bit. When packets are sent back to back (e.g. during animations), the brightness therefore depends on the data being sent and on whether data is being sent at all.
+
+[DOPLED::setConstantDuty](https://jratke587.github.io/DOPLED/classDOPLED.html) pads every packet so they all have the same on/off ratio and dim the LEDs by the same amount (~24%). To keep the brightness constant, also keep sending packets when nothing changes, for example by re-sending the current colors. See the ConstantBrightness example.
+
 ## Hardware Setup
 Remove the original controller and connect the lights via an N-Channel Mosfet as shown in the diagram. Note that the striped wire on the light string is positive.
 <img width="1585" height="620" alt="image" src="https://github.com/user-attachments/assets/dd1dcf51-4744-48a8-81f8-61d53201b8bb" />

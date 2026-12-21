@@ -158,6 +158,32 @@ public:
      */
     void setFlags(uint8_t flagByte);
     /**
+     * @brief Enables or disables constant duty cycle padding.
+     *
+     * @details
+     * The LEDs are powered by the data line, so every packet dims them slightly.
+     * How much depends on the packet content: a '0' bit keeps the supply on for
+     * 1 timebase and a '1' bit for 3, but both switch it off for 1 timebase.
+     * When packets are sent back to back (e.g. while animating), the brightness
+     * therefore changes with the colors and addresses being sent.
+     *
+     * With padding enabled, the supply-on time after each packet is extended so
+     * every packet has the same on/off ratio (25:8, slightly above the worst
+     * case of an unpadded packet). All packets then dim the LEDs by the same
+     * amount (~24%) regardless of their content.
+     *
+     * For constant brightness, also keep sending packets when nothing changes
+     * (for example by re-sending the current colors), otherwise the LEDs get
+     * brighter whenever the line is idle. See example project ConstantBrightness.
+     *
+     * Padding makes packets longer: a padded set/write command always takes
+     * 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170.
+     * Disabled by default.
+     *
+     * @param enable true to pad every packet to a constant duty cycle.
+     */
+    void setConstantDuty(bool enable);
+    /**
      * @brief Checks if the previous transmission has completed.
      *
      * If this method returns false, calling any command that sends
@@ -185,7 +211,18 @@ private:
     static const unsigned int PRE_PKT_L = 1 * RMT_TICK_US;
     static const unsigned int INTER_PKT_H = 7 * RMT_TICK_US;
 
+    // constant duty padding: supply-on time / supply-off time of every padded packet.
+    // Worst case unpadded ratios are 3.08 (set, all ones), 3.10 (random fill) and 3.12 (fill),
+    // so 25/8 = 3.125 is reachable for every packet by only extending the inter packet gap.
+    static const unsigned int PAD_RATIO_NUM = 25;
+    static const unsigned int PAD_RATIO_DEN = 8;
+    // maximum duration of one half of an RMT symbol (15 bit field)
+    static const unsigned int RMT_DURATION_MAX = 32767;
+
     unsigned int timebase;
+    bool _constantDuty = false;
+
+    void setInterPacketGap(const uint8_t *data, size_t size);
 
     uint8_t _setCommand = 0b00110000;
     uint8_t _fillCommand = 0b00011000;
