@@ -132,6 +132,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a1f824dba50ea91a8cb02e3567cede7cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab62aedbc3272888e48d6196b15796f2b" id="r_ab62aedbc3272888e48d6196b15796f2b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab62aedbc3272888e48d6196b15796f2b">setFlags</a> (uint8_t flagByte)</td></tr>
 <tr class="separator:ab62aedbc3272888e48d6196b15796f2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ddf05da5f3082448be9d9f8a2f1fc80" id="r_a9ddf05da5f3082448be9d9f8a2f1fc80"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ddf05da5f3082448be9d9f8a2f1fc80">setConstantDuty</a> (bool enable)</td></tr>
+<tr class="memdesc:a9ddf05da5f3082448be9d9f8a2f1fc80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables constant duty cycle padding.  <br /></td></tr>
+<tr class="separator:a9ddf05da5f3082448be9d9f8a2f1fc80"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a60cb5fd9820d818777e424d534e1884d" id="r_a60cb5fd9820d818777e424d534e1884d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60cb5fd9820d818777e424d534e1884d">transmitDone</a> ()</td></tr>
 <tr class="memdesc:a60cb5fd9820d818777e424d534e1884d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the previous transmission has completed.  <br /></td></tr>
 <tr class="separator:a60cb5fd9820d818777e424d534e1884d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -427,6 +430,35 @@ Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">data</td><td>Byte array containing the raw data to be sent. </td></tr>
     <tr><td class="paramname">size</td><td>Size of the byte array. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9ddf05da5f3082448be9d9f8a2f1fc80" name="a9ddf05da5f3082448be9d9f8a2f1fc80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ddf05da5f3082448be9d9f8a2f1fc80">&#9670;&#160;</a></span>setConstantDuty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DOPLED::setConstantDuty </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enables or disables constant duty cycle padding. </p>
+<p>The LEDs are powered by the data line, so every packet dims them slightly. How much depends on the packet content: a '0' bit keeps the supply on for 1 timebase and a '1' bit for 3, but both switch it off for 1 timebase. When packets are sent back to back (e.g. while animating), the brightness therefore changes with the colors and addresses being sent.</p>
+<p>With padding enabled, the supply-on time after each packet is extended so every packet has the same on/off ratio (25:8, slightly above the worst case of an unpadded packet). All packets then dim the LEDs by the same amount (~24%) regardless of their content.</p>
+<p>For constant brightness, also keep sending packets when nothing changes (for example by re-sending the current colors), otherwise the LEDs get brighter whenever the line is idle. See example project ConstantBrightness.</p>
+<p>Padding makes packets longer: a padded set/write command always takes 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170. Disabled by default.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>true to pad every packet to a constant duty cycle. </td></tr>
   </table>
   </dd>
 </dl>
