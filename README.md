@@ -17,6 +17,8 @@ For example:
 - Hello Fairy 200 string has 25 addresses repeating sequentially (0, 1, ..., 24, 0, 1, ...)
 - Dazzle Bright 500 string has 125 addresses in adjacent groups of 4 (0, 0, 0, 0, 1, 1, 1, 1, ... 124, 124, 124, 124).
 
+Some strings (e.g. Minetom) also have a warm white channel. Create these with `DOPLED::RGBW` and pass a white value to the color methods, see the RGBW example.
+
 There are 4 ways to control these LEDS:
 - [DOPLED::fillAll](https://jratke587.github.io/DOPLED/classDOPLED.html#ad8be7b575134303325a3e33c118342dc) - Sets the entire string to a specific color.
 - [DOPLED::writePixel](https://jratke587.github.io/DOPLED/classDOPLED.html#a2aba7b99872eb10defcc4e5e705eb41b) - Sets a specific address to a specific color.

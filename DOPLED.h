@@ -27,6 +27,14 @@ class DOPLED
 {
 public:
     /**
+     * @brief Color channels of the LEDs.
+     */
+    enum ChannelMode : uint8_t
+    {
+        RGB,  ///< Red, green and blue: color commands send 3 color bytes.
+        RGBW, ///< Red, green, blue and white: color commands send a 4th byte for white.
+    };
+    /**
      * @brief Creates a DOPLED Object with a specific timebase.
      *
      * The timebase defines the width of each pulse. Different LEDs may tolerate
@@ -46,6 +54,23 @@ public:
      * @param pin ESP32 output pin
      */
     DOPLED(uint8_t pin);
+    /**
+     * @brief Creates a DOPLED Object with a specific timebase and color channels.
+     *
+     * The timebase defines the width of each pulse. Different LEDs may tolerate
+     * different timings. Lower timings allow faster updates but may not work
+     * with all LEDs. Known RGBW strings (Minetom) use 50us.
+     *
+     * RGBW LEDs take a 4th color byte for the white channel at the end of every
+     * set, fill and random fill command. RGBW strings also accept RGB commands.
+     *
+     * Ex: DOPLED myString(LED_PIN, 50, DOPLED::RGBW);
+     *
+     * @param pin ESP32 output pin
+     * @param timeBase_us Timebase in microseconds
+     * @param channels DOPLED::RGB or DOPLED::RGBW
+     */
+    DOPLED(uint8_t pin, uint8_t timeBase_us, ChannelMode channels);
     /**
      * @note Must be called before sending any data to the LEDs.
      * Calling any write or fill method before begin() will result in no output.
@@ -92,8 +117,13 @@ public:
      * @param r Red value (0-255)
      * @param g Green value (0-255)
      * @param b Blue value (0-255)
+     * @param w White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs.
+     *          Without w, RGBW LEDs get white = 0.
      */
+    ///@{
     void fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b);
+    void fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
+    ///@}
     /**
      * @brief Sets a specific pixel to a specific color.
      *
@@ -104,8 +134,13 @@ public:
      * @param r Red value (0-255)
      * @param g Green value (0-255)
      * @param b Blue value (0-255)
+     * @param w White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs.
+     *          Without w, RGBW LEDs get white = 0.
      */
+    ///@{
     void writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b);
+    void writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
+    ///@}
     /**
      * @brief Fills all pixels with a specific color.
      *
@@ -115,8 +150,13 @@ public:
      * @param r Red value (0-255)
      * @param g Green value (0-255)
      * @param b Blue value (0-255)
+     * @param w White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs.
+     *          Without w, RGBW LEDs get white = 0.
      */
+    ///@{
     void fillAll(uint8_t r, uint8_t g, uint8_t b);
+    void fillAll(uint8_t r, uint8_t g, uint8_t b, uint8_t w);
+    ///@}
     /**
      * @brief Creates random groups and sets them to a specific color.
      *
@@ -145,8 +185,13 @@ public:
      * @param r Red value (0-255)
      * @param g Green value (0-255)
      * @param b Blue value (0-255)
+     * @param w White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs.
+     *          Without w, RGBW LEDs get white = 0.
      */
+    ///@{
     void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b);
+    void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
+    ///@}
     /**
      * @warning Advanced functionality.
      * Improper usage may cause undefined or undocumented behavior.
@@ -178,6 +223,7 @@ public:
      *
      * Padding makes packets longer: a padded set/write command always takes
      * 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170.
+     * For RGBW LEDs: set/write 236, fill 170 and random fill 203.
      * Disabled by default.
      *
      * @param enable true to pad every packet to a constant duty cycle.
@@ -214,6 +260,7 @@ private:
     // constant duty padding: supply-on time / supply-off time of every padded packet.
     // Worst case unpadded ratios are 3.08 (set, all ones), 3.10 (random fill) and 3.12 (fill),
     // so 25/8 = 3.125 is reachable for every packet by only extending the inter packet gap.
+    // RGBW packets (one byte longer) have worst cases of 3.07, 3.08 and 3.10.
     static const unsigned int PAD_RATIO_NUM = 25;
     static const unsigned int PAD_RATIO_DEN = 8;
     // maximum duration of one half of an RMT symbol (15 bit field)
@@ -221,6 +268,7 @@ private:
 
     unsigned int timebase;
     bool _constantDuty = false;
+    ChannelMode _channels = RGB;
 
     void setInterPacketGap(const uint8_t *data, size_t size);
 
