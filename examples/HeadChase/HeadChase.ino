@@ -6,7 +6,9 @@
 
 DOPLED myString(LED_PIN);
 
-// Background colors, made of whole channels
+// Background colors, made of whole channels.
+// DOPLED::CHANNEL_WHITE is left out: it is only for RGBW LEDs, and the
+// white head is hard to see on a white background.
 const uint8_t colors[] = {
     DOPLED::CHANNEL_RED,
     DOPLED::CHANNEL_GREEN,

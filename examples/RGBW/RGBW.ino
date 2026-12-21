@@ -3,7 +3,7 @@
 #define LED_PIN 2
 #define NUM_LEDS 25 // Number of addresses in the string, cannot exceed 256 (8 bit address)
 
-// RGBW LEDs with a 50us timebase (as used by Minetom strings)
+// RGBW LEDs with a 50us timebase (as used by tested RGBW strings)
 DOPLED myString(LED_PIN, 50, DOPLED::RGBW);
 
 void setup() {

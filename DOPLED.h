@@ -69,7 +69,7 @@ public:
      *
      * The timebase defines the width of each pulse. Different LEDs may tolerate
      * different timings. Lower timings allow faster updates but may not work
-     * with all LEDs. Known RGBW strings (Minetom) use 50us.
+     * with all LEDs. Tested RGBW strings use 50us.
      *
      * RGBW LEDs take a 4th color byte for the white channel at the end of every
      * set, fill and random fill command. RGBW strings also accept RGB commands.
@@ -201,8 +201,6 @@ public:
      *
      * Ex: fillChannels(0) - turn all pixels off.
      *
-     * Tested on a Minetom RGBW string only.
-     *
      * @param channels Channels to turn on, a combination of ChannelBits.
      */
     void fillChannels(uint8_t channels);
@@ -219,14 +217,15 @@ public:
      * white pixel. Uses the LEDs' effect command (0x60), which the original
      * controllers use for a chase effect.
      *
-     * The LEDs only compare the lowest addressBits bits of their address (4-8).
-     * Use enough bits to cover every address of the string: with 4 bits, a string
-     * with 25 addresses lights both address 5 and 21 for address 5.
+     * This command does not carry a full 8-bit address. Each LED compares only
+     * the lowest addressBits bits (4-8) of its own address with the head
+     * address, so addresses that differ only in the higher bits light together.
+     * Use enough bits to cover every address of the string: with 4 bits, a
+     * string with 25 addresses lights both address 5 and 21 (16 + 5) for
+     * address 5. With 5 bits (0-31) every address is unique.
      *
      * Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 10, 5) - blue string with
      * a white pixel at address 10 (5 address bits cover addresses 0-31).
-     *
-     * Tested on a Minetom RGBW string only.
      *
      * @param channels Channels to turn on for all other pixels, a combination of ChannelBits.
      * @param address Address of the white pixel. Only the lowest addressBits bits are used.
@@ -238,20 +237,22 @@ public:
     /**
      * @brief Sets the flag bits (last 3 bits) of every command byte.
      *
-     * @warning Do not use. Non-zero flags put the LEDs in a high power mode that
-     * can overload the power supply.
+     * @warning Not recommended for use. Non-zero flags appear to enable a high
+     * power mode that can overload the power supply if used improperly.
      *
      * @details
-     * Any non-zero value (all bits behave the same) makes every LED run at about
-     * twice its normal brightness on all channels. The mode is global: all LEDs
-     * take it from the most recent valid command, even one addressed to other
-     * LEDs, and keep it until a command with different flags is received.
+     * The manufacturer labels these bits 'ele'. Their meaning is not documented;
+     * the behavior below is inferred from testing and reverse engineering.
      *
-     * The high power mode also roughly doubles the current drawn by the string,
-     * even when all LEDs are off. On a 25 address Minetom RGBW string (27V)
-     * the current went from 0.30A to more than 0.5A. This overloaded its 600mA
-     * supply, which dropped to ~21V and hummed, and the string stopped
-     * responding until it was powered off.
+     * Any non-zero value (all bits appear to behave the same) appears to make
+     * every LED run at about twice its normal brightness and to roughly double
+     * the current drawn by the string, even when all LEDs are off. The mode
+     * appears to be global: all LEDs take it from the most recent valid command,
+     * even one addressed to other LEDs, and keep it until a command with
+     * different flags is received.
+     *
+     * If the power supply is not rated for the extra current, it can be
+     * overloaded and the string may stop responding until it is powered off.
      *
      * The original controllers use a factory set value, 0 on tested units.
      * On some strings the flags have no visible effect.
