@@ -155,6 +155,9 @@ void DOPLED::sendRaw(uint8_t *data, size_t size)
   // Wait for previous packets to finish sending
   ESP_ERROR_CHECK(rmt_tx_wait_all_done(led_chan, portMAX_DELAY));
 
+  // The encoder is idle now, so the inter packet gap can be changed for this packet
+  setInterPacketGap(data, size);
+
   _txDone = false;
 
   ESP_ERROR_CHECK(rmt_transmit(
@@ -212,6 +215,50 @@ void DOPLED::setFlags(uint8_t flagByte)
   _fillCommand = (_fillCommand & 0b11111000) | (flagByte & 0b00000111);
   _randFillCommand = (_randFillCommand & 0b11111000) | (flagByte & 0b00000111);
 };
+
+void DOPLED::setConstantDuty(bool enable)
+{
+  _constantDuty = enable;
+}
+
+// Sets the length of the supply-on gap sent after a packet.
+// Without padding this is always INTER_PKT_H. With padding, the gap is extended so the
+// total supply-on time of the packet is PAD_RATIO_NUM / PAD_RATIO_DEN times its supply-off time.
+void DOPLED::setInterPacketGap(const uint8_t *data, size_t size)
+{
+  unsigned long gapTicks = INTER_PKT_H;
+
+  if (_constantDuty)
+  {
+    // Every bit switches the supply off for 1 tick, a '0' bit keeps it on for 1 tick and a '1' bit for 3
+    unsigned long ones = 0;
+    for (size_t i = 0; i < size; i++)
+    {
+      ones += __builtin_popcount(data[i]);
+    }
+    const unsigned long bits = size * 8;
+    const unsigned long lowTicks = PRE_PKT_L + bits * T1L;
+    const unsigned long highTicks = (bits - ones) * T0H + ones * T1H + INTER_PKT_H;
+    // Round up so the padded ratio is never below the target
+    const unsigned long paddedHighTicks = (lowTicks * PAD_RATIO_NUM + PAD_RATIO_DEN - 1) / PAD_RATIO_DEN;
+    if (paddedHighTicks > highTicks)
+    {
+      gapTicks += paddedHighTicks - highTicks;
+    }
+  }
+
+  // Split the gap over both halves of the ending symbol (each half is limited to 15 bits)
+  unsigned long gap = timebase * gapTicks;
+  if (gap > 2 * RMT_DURATION_MAX)
+  {
+    gap = 2 * RMT_DURATION_MAX;
+  }
+  const unsigned long first = gap - 1 > RMT_DURATION_MAX ? RMT_DURATION_MAX : gap - 1;
+
+  dopled_encoder_t *led_encoder = __containerof(dopled_encoder, dopled_encoder_t, base);
+  led_encoder->ending_symbol.duration0 = first;
+  led_encoder->ending_symbol.duration1 = gap - first;
+}
 
 bool DOPLED::transmitDone()
 {
