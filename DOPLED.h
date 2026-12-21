@@ -35,6 +35,16 @@ public:
         RGBW, ///< Red, green, blue and white: color commands send a 4th byte for white.
     };
     /**
+     * @brief Color channel bits for fillChannels() and fillChannelsWithHead().
+     */
+    enum ChannelBits : uint8_t
+    {
+        CHANNEL_RED = 0b1000,   ///< Red channel
+        CHANNEL_GREEN = 0b0100, ///< Green channel
+        CHANNEL_BLUE = 0b0010,  ///< Blue channel
+        CHANNEL_WHITE = 0b0001, ///< White channel (RGBW LEDs)
+    };
+    /**
      * @brief Creates a DOPLED Object with a specific timebase.
      *
      * The timebase defines the width of each pulse. Different LEDs may tolerate
@@ -59,7 +69,7 @@ public:
      *
      * The timebase defines the width of each pulse. Different LEDs may tolerate
      * different timings. Lower timings allow faster updates but may not work
-     * with all LEDs. Known RGBW strings (Minetom) use 50us.
+     * with all LEDs. Tested RGBW strings use 50us.
      *
      * RGBW LEDs take a 4th color byte for the white channel at the end of every
      * set, fill and random fill command. RGBW strings also accept RGB commands.
@@ -177,11 +187,83 @@ public:
      */
     void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);
     /**
-     * @warning Advanced functionality.
-     * Improper usage may cause undefined or undocumented behavior.
+     * @brief Fills all pixels with a fixed brightness color made of whole channels.
      *
-     * Sets the last 3 bits of the command byte, which are configurable flags.
-     * It is not known what these flags do, but they are included for completeness.
+     * @note Blocks if a previous transmission is still in progress.
+     * Use transmitDone() to avoid blocking.
+     *
+     * @details
+     * Each channel is either off or on at a fixed medium brightness chosen by
+     * the LEDs, so only 15 colors are possible. Uses the LEDs' effect command
+     * (0x60), which the original controllers use for some built in effects.
+     *
+     * Ex: fillChannels(DOPLED::CHANNEL_RED | DOPLED::CHANNEL_BLUE) - set all pixels to purple.
+     *
+     * Ex: fillChannels(0) - turn all pixels off.
+     *
+     * @param channels Channels to turn on, a combination of ChannelBits.
+     */
+    void fillChannels(uint8_t channels);
+    /**
+     * @brief Fills all pixels like fillChannels() and sets one pixel to white.
+     *
+     * @note Blocks if a previous transmission is still in progress.
+     * Use transmitDone() to avoid blocking.
+     *
+     * @details
+     * All pixels show the channels color (see fillChannels()), except the pixel
+     * at the given address, which shows white. The LEDs do not animate on their
+     * own: send this command repeatedly with a changing address to move the
+     * white pixel. Uses the LEDs' effect command (0x60), which the original
+     * controllers use for a chase effect.
+     *
+     * The LEDs compare the lowest addressBits bits (4-8) of their own address
+     * with the head address. The default of 8 compares the full address and
+     * works on any string. Fewer bits are only needed for:
+     *
+     * - Mirror: the address is counted down from 2^addressBits - 1. Use the
+     *   fewest bits that cover the string, e.g. 5 bits (0-31) for 25 addresses,
+     *   otherwise the mirrored address may not exist on the string.
+     *
+     * - Wrapping: addresses that differ only in the higher bits light together.
+     *   With 4 bits, a string with 25 addresses lights both address 5 and 21
+     *   (16 + 5) for address 5.
+     *
+     * Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 10) - blue string with
+     * a white pixel at address 10.
+     *
+     * Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 0, 5, true) - white pixel
+     * at address 31 (5 address bits cover addresses 0-31).
+     *
+     * @param channels Channels to turn on for all other pixels, a combination of ChannelBits.
+     * @param address Address of the white pixel. Only the lowest addressBits bits are used.
+     * @param addressBits Number of address bits the LEDs compare (4-8, clamped, default 8).
+     * @param mirror Count the address down from the end of the address range
+     *               (2^addressBits - 1 - address) instead of up from 0.
+     */
+    void fillChannelsWithHead(uint8_t channels, uint8_t address, uint8_t addressBits = 8, bool mirror = false);
+    /**
+     * @brief Sets the flag bits (last 3 bits) of every command byte.
+     *
+     * @warning Not recommended for use. Non-zero flags appear to enable a high
+     * power mode that can overload the power supply if used improperly.
+     *
+     * @details
+     * The manufacturer labels these bits 'ele'. Their meaning is not documented;
+     * the behavior below is inferred from testing and reverse engineering.
+     *
+     * Any non-zero value (all bits appear to behave the same) appears to make
+     * every LED run at about twice its normal brightness and to roughly double
+     * the current drawn by the string, even when all LEDs are off. The mode
+     * appears to be global: all LEDs take it from the most recent valid command,
+     * even one addressed to other LEDs, and keep it until a command with
+     * different flags is received.
+     *
+     * If the power supply is not rated for the extra current, it can be
+     * overloaded and the string may stop responding until it is powered off.
+     *
+     * The original controllers use a factory set value, 0 on tested units.
+     * On some strings the flags have no visible effect.
      *
      * @param flagByte 3-bit value containing the flags to use.
      */
@@ -208,6 +290,7 @@ public:
      * Padding makes packets longer: a padded set/write command always takes
      * 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170.
      * For RGBW LEDs: set/write 236, fill 170 and random fill 203.
+     * Effect commands (fillChannels, fillChannelsWithHead) take 137.
      * Disabled by default.
      *
      * @param enable true to pad every packet to a constant duty cycle.
@@ -259,6 +342,7 @@ private:
     uint8_t _setCommand = 0b00110000;
     uint8_t _fillCommand = 0b00011000;
     uint8_t _randFillCommand = 0b01001000;
+    uint8_t _effectCommand = 0b01100000;
 
     struct dopled_encoder_t
     {

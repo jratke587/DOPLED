@@ -216,11 +216,42 @@ void DOPLED::fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t 
   sendRaw(pkt, _channels == RGBW ? 6 : 5);
 };
 
+void DOPLED::fillChannels(uint8_t channels)
+{
+  uint8_t pkt[4];
+  pkt[0] = _effectCommand;
+  pkt[1] = 0; // control: no head
+  pkt[2] = channels & 0x0F;
+  pkt[3] = 0; // head position, unused
+
+  sendRaw(pkt, sizeof(pkt));
+};
+
+void DOPLED::fillChannelsWithHead(uint8_t channels, uint8_t address, uint8_t addressBits, bool mirror)
+{
+  if (addressBits < 4)
+    addressBits = 4;
+  if (addressBits > 8)
+    addressBits = 8;
+  const uint16_t size = 1 << addressBits;
+
+  uint8_t pkt[4];
+  pkt[0] = _effectCommand;
+  // control: bit 7 mirror, bit 5 head, bits 2-0 address size class (0 = 4 bits ... 4 = 8 bits)
+  pkt[1] = (mirror ? 0x80 : 0) | 0x20 | (addressBits - 4);
+  pkt[2] = channels & 0x0F;
+  // head position in 1/256 of the address range: the LEDs light address pos / (256 / size)
+  pkt[3] = (address & (size - 1)) * (256 / size);
+
+  sendRaw(pkt, sizeof(pkt));
+};
+
 void DOPLED::setFlags(uint8_t flagByte)
 {
   _setCommand = (_setCommand & 0b11111000) | (flagByte & 0b00000111);
   _fillCommand = (_fillCommand & 0b11111000) | (flagByte & 0b00000111);
   _randFillCommand = (_randFillCommand & 0b11111000) | (flagByte & 0b00000111);
+  _effectCommand = (_effectCommand & 0b11111000) | (flagByte & 0b00000111);
 };
 
 void DOPLED::setConstantDuty(bool enable)
