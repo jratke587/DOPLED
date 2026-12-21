@@ -116,7 +116,7 @@ Public Types</h2></td></tr>
 , <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160">CHANNEL_BLUE</a> = 0b0010
 , <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07ada0ea45b91f9694d2a7be8d3cf2fc100df">CHANNEL_WHITE</a> = 0b0001
  }</td></tr>
-<tr class="memdesc:a9aaab7ca587ea9f266eb3aa2ac3f07ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color channel bits for <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a> and <a class="el" href="#a23fbb032cd831dd47416958e81c831df" title="Fills all pixels like fillChannels() and sets one pixel to white.">fillChannelsWithHead()</a>.  <a href="#a9aaab7ca587ea9f266eb3aa2ac3f07ad">More...</a><br /></td></tr>
+<tr class="memdesc:a9aaab7ca587ea9f266eb3aa2ac3f07ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color channel bits for <a class="el" href="#a707012b24702049b335bb09c2223e904" title="Draws a comet: a head pixel followed by a fading tail.">drawComet()</a>.  <a href="#a9aaab7ca587ea9f266eb3aa2ac3f07ad">More...</a><br /></td></tr>
 <tr class="separator:a9aaab7ca587ea9f266eb3aa2ac3f07ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -149,12 +149,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1a64fc8a6b799f8331e7c402c613332b" id="r_a1a64fc8a6b799f8331e7c402c613332b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a64fc8a6b799f8331e7c402c613332b">fillRandomGroups</a> (uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</td></tr>
 <tr class="memdesc:a1a64fc8a6b799f8331e7c402c613332b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates random groups and sets them to a specific color.  <br /></td></tr>
 <tr class="separator:a1a64fc8a6b799f8331e7c402c613332b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afb9497de641a6142cddee37b1a64d049" id="r_afb9497de641a6142cddee37b1a64d049"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb9497de641a6142cddee37b1a64d049">fillChannels</a> (uint8_t channels)</td></tr>
-<tr class="memdesc:afb9497de641a6142cddee37b1a64d049"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills all pixels with a fixed brightness color made of whole channels.  <br /></td></tr>
-<tr class="separator:afb9497de641a6142cddee37b1a64d049"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a23fbb032cd831dd47416958e81c831df" id="r_a23fbb032cd831dd47416958e81c831df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23fbb032cd831dd47416958e81c831df">fillChannelsWithHead</a> (uint8_t channels, uint8_t address, uint8_t addressBits=8, bool mirror=false)</td></tr>
-<tr class="memdesc:a23fbb032cd831dd47416958e81c831df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills all pixels like <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a> and sets one pixel to white.  <br /></td></tr>
-<tr class="separator:a23fbb032cd831dd47416958e81c831df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a707012b24702049b335bb09c2223e904" id="r_a707012b24702049b335bb09c2223e904"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a707012b24702049b335bb09c2223e904">drawComet</a> (uint8_t channels, uint8_t headAddress, uint8_t addressBits=8, bool whiteHead=true, bool reverse=false)</td></tr>
+<tr class="memdesc:a707012b24702049b335bb09c2223e904"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws a comet: a head pixel followed by a fading tail.  <br /></td></tr>
+<tr class="separator:a707012b24702049b335bb09c2223e904"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab62aedbc3272888e48d6196b15796f2b" id="r_ab62aedbc3272888e48d6196b15796f2b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab62aedbc3272888e48d6196b15796f2b">setFlags</a> (uint8_t flagByte)</td></tr>
 <tr class="memdesc:ab62aedbc3272888e48d6196b15796f2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the flag bits (last 3 bits) of every command byte.  <br /></td></tr>
 <tr class="separator:ab62aedbc3272888e48d6196b15796f2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,7 +180,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Color channel bits for <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a> and <a class="el" href="#a23fbb032cd831dd47416958e81c831df" title="Fills all pixels like fillChannels() and sets one pixel to white.">fillChannelsWithHead()</a>. </p>
+<p>Color channel bits for <a class="el" href="#a707012b24702049b335bb09c2223e904" title="Draws a comet: a head pixel followed by a fading tail.">drawComet()</a>. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a" name="a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a"></a>CHANNEL_RED&#160;</td><td class="fielddoc"><p>Red channel. </p>
 </td></tr>
@@ -356,6 +353,67 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a707012b24702049b335bb09c2223e904" name="a707012b24702049b335bb09c2223e904"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a707012b24702049b335bb09c2223e904">&#9670;&#160;</a></span>drawComet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DOPLED::drawComet </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>channels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>headAddress</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>addressBits</em></span><span class="paramdefsep"> = </span><span class="paramdefval">8</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>whiteHead</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>reverse</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draws a comet: a head pixel followed by a fading tail. </p>
+<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
+<p>Uses the LEDs' effect command (0x60), which the original controllers use for a chase effect. Every pixel is redrawn:</p>
+<ul>
+<li>The head, at headAddress, is white (or the channels color if whiteHead is false).</li>
+<li>The tail, the pixels behind the head (lower addresses), shows the channels color, fading with distance from the head until it is off one full address range (2^addressBits addresses) behind it. The tail wraps around from address 0 to the end of the address range, so the pixels just ahead of the head show the end of the tail: off or nearly off.</li>
+<li>Nothing shown by previous commands is kept.</li>
+</ul>
+<p>Each channel is either off or on at a fixed medium brightness chosen by the LEDs, so only 15 colors are possible.</p>
+<p>The LEDs do not animate on their own: send this command repeatedly with a changing headAddress to move the comet.</p>
+<p>The LEDs compare the lowest addressBits bits (4-8) of their own address with the head address, so addressBits also sets the tail length. Use the fewest bits that cover every address of the string, e.g. 5 bits (0-31) for 25 addresses. With more bits the tail barely fades over a short string, which looks like a fill up to the head. With too few bits the comet repeats: with 4 bits, a string with 25 addresses shows heads at both address 5 and 21 (16 + 5).</p>
+<p>Set reverse to draw the tail on the other side of the head (higher addresses, wrapping around at the end of the address range), for a comet moving towards address 0. The original controllers reverse the direction each time the comet reaches the end of the string.</p>
+<p>Ex: drawComet(DOPLED::CHANNEL_BLUE, 10, 5) - white head at address 10 with a blue tail on addresses 9, 8, 7, ...</p>
+<p>Ex: drawComet(DOPLED::CHANNEL_RED, 10, 5, true, true) - white head at address 10 with a red tail on addresses 11, 12, 13, ...</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channels</td><td>Channels to turn on for the tail, a combination of ChannelBits. </td></tr>
+    <tr><td class="paramname">headAddress</td><td>Address of the head pixel. Only the lowest addressBits bits are used. </td></tr>
+    <tr><td class="paramname">addressBits</td><td>Number of address bits the LEDs compare (4-8, clamped, default 8). </td></tr>
+    <tr><td class="paramname">whiteHead</td><td>Show the head in white (default true) instead of the channels color. </td></tr>
+    <tr><td class="paramname">reverse</td><td>Draw the tail on the higher address side of the head (default false). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a786340b6df36973f242a9a13694882b7" name="a786340b6df36973f242a9a13694882b7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a786340b6df36973f242a9a13694882b7">&#9670;&#160;</a></span>end()</h2>
 
@@ -413,86 +471,6 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
     <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
     <tr><td class="paramname">w</td><td>White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="afb9497de641a6142cddee37b1a64d049" name="afb9497de641a6142cddee37b1a64d049"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afb9497de641a6142cddee37b1a64d049">&#9670;&#160;</a></span>fillChannels()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void DOPLED::fillChannels </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>channels</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Fills all pixels with a fixed brightness color made of whole channels. </p>
-<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
-<p>Each channel is either off or on at a fixed medium brightness chosen by the LEDs, so only 15 colors are possible. Uses the LEDs' effect command (0x60), which the original controllers use for some built in effects.</p>
-<p>Ex: fillChannels(<a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07ada52ddf5e03310099bf975d1f532b7bd7a" title="Red channel.">DOPLED::CHANNEL_RED</a> | <a class="el" href="#a9aaab7ca587ea9f266eb3aa2ac3f07adacda9b99860644eb624e7e21a2ee9f160" title="Blue channel.">DOPLED::CHANNEL_BLUE</a>) - set all pixels to purple.</p>
-<p>Ex: fillChannels(0) - turn all pixels off.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">channels</td><td>Channels to turn on, a combination of ChannelBits. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a23fbb032cd831dd47416958e81c831df" name="a23fbb032cd831dd47416958e81c831df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a23fbb032cd831dd47416958e81c831df">&#9670;&#160;</a></span>fillChannelsWithHead()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void DOPLED::fillChannelsWithHead </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>channels</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>address</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>addressBits</em></span><span class="paramdefsep"> = </span><span class="paramdefval">8</span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>mirror</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Fills all pixels like <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a> and sets one pixel to white. </p>
-<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
-<p>All pixels show the channels color (see <a class="el" href="#afb9497de641a6142cddee37b1a64d049" title="Fills all pixels with a fixed brightness color made of whole channels.">fillChannels()</a>), except the pixel at the given address, which shows white. The LEDs do not animate on their own: send this command repeatedly with a changing address to move the white pixel. Uses the LEDs' effect command (0x60), which the original controllers use for a chase effect.</p>
-<p>The LEDs compare the lowest addressBits bits (4-8) of their own address with the head address. The default of 8 compares the full address and works on any string. Fewer bits are only needed for:</p>
-<ul>
-<li>Mirror: the address is counted down from 2^addressBits - 1. Use the fewest bits that cover the string, e.g. 5 bits (0-31) for 25 addresses, otherwise the mirrored address may not exist on the string.</li>
-<li>Wrapping: addresses that differ only in the higher bits light together. With 4 bits, a string with 25 addresses lights both address 5 and 21 (16 + 5) for address 5.</li>
-</ul>
-<p>Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 10) - blue string with a white pixel at address 10.</p>
-<p>Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 0, 5, true) - white pixel at address 31 (5 address bits cover addresses 0-31).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">channels</td><td>Channels to turn on for all other pixels, a combination of ChannelBits. </td></tr>
-    <tr><td class="paramname">address</td><td>Address of the white pixel. Only the lowest addressBits bits are used. </td></tr>
-    <tr><td class="paramname">addressBits</td><td>Number of address bits the LEDs compare (4-8, clamped, default 8). </td></tr>
-    <tr><td class="paramname">mirror</td><td>Count the address down from the end of the address range (2^addressBits - 1 - address) instead of up from 0. </td></tr>
   </table>
   </dd>
 </dl>
@@ -667,7 +645,7 @@ Public Member Functions</h2></td></tr>
 <p>The LEDs are powered by the data line, so every packet dims them slightly. How much depends on the packet content: a '0' bit keeps the supply on for 1 timebase and a '1' bit for 3, but both switch it off for 1 timebase. When packets are sent back to back (e.g. while animating), the brightness therefore changes with the colors and addresses being sent.</p>
 <p>With padding enabled, the supply-on time after each packet is extended so every packet has the same on/off ratio (25:8, slightly above the worst case of an unpadded packet). All packets then dim the LEDs by the same amount (~24%) regardless of their content.</p>
 <p>For constant brightness, also keep sending packets when nothing changes (for example by re-sending the current colors), otherwise the LEDs get brighter whenever the line is idle. See example project ConstantBrightness.</p>
-<p>Padding makes packets longer: a padded set/write command always takes 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170. For RGBW LEDs: set/write 236, fill 170 and random fill 203. Effect commands (fillChannels, fillChannelsWithHead) take 137. Disabled by default.</p>
+<p>Padding makes packets longer: a padded set/write command always takes 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170. For RGBW LEDs: set/write 236, fill 170 and random fill 203. drawComet takes 137. Disabled by default.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">enable</td><td>true to pad every packet to a constant duty cycle. </td></tr>
