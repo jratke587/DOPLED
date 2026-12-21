@@ -27,6 +27,24 @@ class DOPLED
 {
 public:
     /**
+     * @brief Color channels of the LEDs.
+     *
+     * @details
+     * RGBW strings (e.g. some Minetom strings with warm white LEDs) take a 4th
+     * color byte for the white channel at the end of every set, fill and random
+     * fill command. RGBW objects send this byte with every color command: the
+     * RGB methods send white = 0 and the RGBW overloads send the given value.
+     *
+     * RGB objects (default) send no white byte and ignore the white value of
+     * the RGBW overloads. RGBW strings also accept RGB commands, so RGB can be
+     * used with them when the white channel is not needed.
+     */
+    enum ChannelMode : uint8_t
+    {
+        RGB,  ///< Red, green and blue (default)
+        RGBW, ///< Red, green, blue and white
+    };
+    /**
      * @brief Creates a DOPLED Object with a specific timebase.
      *
      * The timebase defines the width of each pulse. Different LEDs may tolerate
@@ -35,8 +53,21 @@ public:
      *
      * @param pin ESP32 output pin
      * @param timeBase_us Timebase in microseconds (default: 70us)
+     * @param channels RGB or RGBW LEDs (default: RGB). See ChannelMode.
      */
-    DOPLED(uint8_t pin, uint8_t timeBase_us);
+    DOPLED(uint8_t pin, uint8_t timeBase_us, ChannelMode channels = RGB);
+    /**
+     * @brief Creates a DOPLED Object for RGB or RGBW LEDs.
+     *
+     * @note Uses a default timebase of 70 us.
+     * @see DOPLED(uint8_t, uint8_t, ChannelMode)
+     *
+     * Ex: DOPLED myString(LED_PIN, DOPLED::RGBW);
+     *
+     * @param pin ESP32 output pin
+     * @param channels RGB or RGBW LEDs. See ChannelMode.
+     */
+    DOPLED(uint8_t pin, ChannelMode channels);
     /**
      * @brief Creates a DOPLED Object.
      *
@@ -95,6 +126,21 @@ public:
      */
     void fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b);
     /**
+     * @brief RGBW version of fillMatchingAddresses().
+     *
+     * @note The white value is only sent by RGBW objects (see ChannelMode).
+     * RGB objects ignore it.
+     * @see fillMatchingAddresses(uint8_t, uint8_t, uint8_t, uint8_t, uint8_t)
+     *
+     * @param mask 8-bit bitmask indicating which address bits will be checked.
+     * @param address 8-bit address of the first pixel to be set.
+     * @param r Red value (0-255)
+     * @param g Green value (0-255)
+     * @param b Blue value (0-255)
+     * @param w White value (0-255)
+     */
+    void fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
+    /**
      * @brief Sets a specific pixel to a specific color.
      *
      * @note Blocks if a previous transmission is still in progress.
@@ -107,6 +153,20 @@ public:
      */
     void writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b);
     /**
+     * @brief RGBW version of writePixel().
+     *
+     * @note The white value is only sent by RGBW objects (see ChannelMode).
+     * RGB objects ignore it.
+     * @see writePixel(uint8_t, uint8_t, uint8_t, uint8_t)
+     *
+     * @param address 8-bit address of the pixel to be set.
+     * @param r Red value (0-255)
+     * @param g Green value (0-255)
+     * @param b Blue value (0-255)
+     * @param w White value (0-255)
+     */
+    void writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
+    /**
      * @brief Fills all pixels with a specific color.
      *
      * @note Blocks if a previous transmission is still in progress.
@@ -117,6 +177,19 @@ public:
      * @param b Blue value (0-255)
      */
     void fillAll(uint8_t r, uint8_t g, uint8_t b);
+    /**
+     * @brief RGBW version of fillAll().
+     *
+     * @note The white value is only sent by RGBW objects (see ChannelMode).
+     * RGB objects ignore it.
+     * @see fillAll(uint8_t, uint8_t, uint8_t)
+     *
+     * @param r Red value (0-255)
+     * @param g Green value (0-255)
+     * @param b Blue value (0-255)
+     * @param w White value (0-255)
+     */
+    void fillAll(uint8_t r, uint8_t g, uint8_t b, uint8_t w);
     /**
      * @brief Creates random groups and sets them to a specific color.
      *
@@ -148,6 +221,21 @@ public:
      */
     void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b);
     /**
+     * @brief RGBW version of fillRandomGroups().
+     *
+     * @note The white value is only sent by RGBW objects (see ChannelMode).
+     * RGB objects ignore it.
+     * @see fillRandomGroups(uint8_t, uint8_t, uint8_t, uint8_t, uint8_t)
+     *
+     * @param mask 4-bit bitmask indicating which group bits will be checked.
+     * @param address 4-bit address indicating the group to be addressed.
+     * @param r Red value (0-255)
+     * @param g Green value (0-255)
+     * @param b Blue value (0-255)
+     * @param w White value (0-255)
+     */
+    void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w);
+    /**
      * @warning Advanced functionality.
      * Improper usage may cause undefined or undocumented behavior.
      *
@@ -178,6 +266,7 @@ public:
      *
      * Padding makes packets longer: a padded set/write command always takes
      * 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170.
+     * With RGBW LEDs: set/write 236, fill 170 and random fill 203.
      * Disabled by default.
      *
      * @param enable true to pad every packet to a constant duty cycle.
@@ -214,6 +303,7 @@ private:
     // constant duty padding: supply-on time / supply-off time of every padded packet.
     // Worst case unpadded ratios are 3.08 (set, all ones), 3.10 (random fill) and 3.12 (fill),
     // so 25/8 = 3.125 is reachable for every packet by only extending the inter packet gap.
+    // RGBW packets (one byte longer) have worst cases of 3.07, 3.08 and 3.10.
     static const unsigned int PAD_RATIO_NUM = 25;
     static const unsigned int PAD_RATIO_DEN = 8;
     // maximum duration of one half of an RMT symbol (15 bit field)
@@ -221,6 +311,7 @@ private:
 
     unsigned int timebase;
     bool _constantDuty = false;
+    ChannelMode _channels = RGB;
 
     void setInterPacketGap(const uint8_t *data, size_t size);
 

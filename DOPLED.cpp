@@ -24,9 +24,10 @@ bool dopled_tx_done_callback(
   return false;
 }
 
-DOPLED::DOPLED(uint8_t pin, uint8_t timeBase_us)
+DOPLED::DOPLED(uint8_t pin, uint8_t timeBase_us, ChannelMode channels)
 {
   _pin = pin;
+  _channels = channels;
   timebase = timeBase_us;
   if (timebase == 0)
   {
@@ -57,6 +58,8 @@ DOPLED::DOPLED(uint8_t pin, uint8_t timeBase_us)
 }
 
 DOPLED::DOPLED(uint8_t pin) : DOPLED(pin, DEFAULT_TIMING_BASE_US) {}
+
+DOPLED::DOPLED(uint8_t pin, ChannelMode channels) : DOPLED(pin, DEFAULT_TIMING_BASE_US, channels) {}
 
 esp_err_t DOPLED::rmt_new_dopled_encoder(rmt_encoder_handle_t *ret_encoder)
 {
@@ -170,43 +173,67 @@ void DOPLED::sendRaw(uint8_t *data, size_t size)
 
 void DOPLED::fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b)
 {
-  uint8_t pkt[6];
+  fillMatchingAddresses(mask, address, r, g, b, 0);
+};
+
+void DOPLED::fillMatchingAddresses(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)
+{
+  uint8_t pkt[7];
   pkt[0] = _setCommand;
   pkt[1] = mask;
   pkt[2] = address;
   pkt[3] = r;
   pkt[4] = g;
   pkt[5] = b;
+  pkt[6] = w;
 
-  sendRaw(pkt, sizeof(pkt));
+  // RGBW LEDs take the white byte last, RGB LEDs don't get it
+  sendRaw(pkt, _channels == RGBW ? 7 : 6);
 };
 
 void DOPLED::writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b)
 {
-  fillMatchingAddresses(0xFF, address, r, g, b);
+  fillMatchingAddresses(0xFF, address, r, g, b, 0);
+};
+
+void DOPLED::writePixel(uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)
+{
+  fillMatchingAddresses(0xFF, address, r, g, b, w);
 };
 
 void DOPLED::fillAll(uint8_t r, uint8_t g, uint8_t b)
 {
-  uint8_t pkt[4];
+  fillAll(r, g, b, 0);
+};
+
+void DOPLED::fillAll(uint8_t r, uint8_t g, uint8_t b, uint8_t w)
+{
+  uint8_t pkt[5];
   pkt[0] = _fillCommand;
   pkt[1] = r;
   pkt[2] = g;
   pkt[3] = b;
+  pkt[4] = w;
 
-  sendRaw(pkt, sizeof(pkt));
+  sendRaw(pkt, _channels == RGBW ? 5 : 4);
 };
 
 void DOPLED::fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b)
 {
-  uint8_t pkt[5];
+  fillRandomGroups(mask, address, r, g, b, 0);
+};
+
+void DOPLED::fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)
+{
+  uint8_t pkt[6];
   pkt[0] = _randFillCommand;
   pkt[1] = ((mask & 0x0F) << 4) | (address & 0x0F);
   pkt[2] = r;
   pkt[3] = g;
   pkt[4] = b;
+  pkt[5] = w;
 
-  sendRaw(pkt, sizeof(pkt));
+  sendRaw(pkt, _channels == RGBW ? 6 : 5);
 };
 
 void DOPLED::setFlags(uint8_t flagByte)

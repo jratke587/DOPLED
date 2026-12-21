@@ -25,6 +25,18 @@ There are 4 ways to control these LEDS:
 
 These LEDs use a very slow protocol (up to 14ms per command), so addressing in groups is important for smooth effects.
 
+## RGBW Strings
+Some strings (e.g. Minetom strings with warm white LEDs) have a 4th white channel. These take an extra white byte at the end of every color command.
+
+Pass `DOPLED::RGBW` to the constructor, then use the RGBW versions of the color methods, which take a 4th white value:
+```cpp
+DOPLED myString(LED_PIN, DOPLED::RGBW); // or DOPLED myString(LED_PIN, 70, DOPLED::RGBW);
+
+myString.fillAll(0, 0, 0, 255);         // All LEDs white
+myString.writePixel(3, 255, 0, 0, 128); // Address 3 red + half white
+```
+With RGBW LEDs the RGB methods send white = 0. RGBW strings also accept RGB commands, so the default RGB mode can be used if the white channel is not needed. See the RGBW example.
+
 ## Constant Brightness
 The LEDs are powered by the data line, so sending data dims them slightly. Each bit switches the power off for the same amount of time, but a '1' bit keeps it on 3 times longer than a '0' bit. When packets are sent back to back (e.g. during animations), the brightness therefore depends on the data being sent and on whether data is being sent at all.
 
