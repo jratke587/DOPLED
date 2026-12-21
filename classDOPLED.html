@@ -131,6 +131,17 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a786340b6df36973f242a9a13694882b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9eb78f7c7d1d5f6bf44f5e32ac7a3510" id="r_a9eb78f7c7d1d5f6bf44f5e32ac7a3510"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eb78f7c7d1d5f6bf44f5e32ac7a3510">sendRaw</a> (uint8_t *data, size_t size)</td></tr>
 <tr class="separator:a9eb78f7c7d1d5f6bf44f5e32ac7a3510"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac24c138f3efc322e467863d9c5572c9c" id="r_ac24c138f3efc322e467863d9c5572c9c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac24c138f3efc322e467863d9c5572c9c">fillMatchingAddresses</a> (uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</td></tr>
+<tr class="separator:ac24c138f3efc322e467863d9c5572c9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa312a585dd584bcb7caceadaf831461f" id="r_aa312a585dd584bcb7caceadaf831461f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa312a585dd584bcb7caceadaf831461f">writePixel</a> (uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</td></tr>
+<tr class="memdesc:aa312a585dd584bcb7caceadaf831461f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a specific pixel to a specific color.  <br /></td></tr>
+<tr class="separator:aa312a585dd584bcb7caceadaf831461f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a953a4b28e7aa632a9bf1a6d42542de9d" id="r_a953a4b28e7aa632a9bf1a6d42542de9d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a953a4b28e7aa632a9bf1a6d42542de9d">fillAll</a> (uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</td></tr>
+<tr class="memdesc:a953a4b28e7aa632a9bf1a6d42542de9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills all pixels with a specific color.  <br /></td></tr>
+<tr class="separator:a953a4b28e7aa632a9bf1a6d42542de9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a64fc8a6b799f8331e7c402c613332b" id="r_a1a64fc8a6b799f8331e7c402c613332b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a64fc8a6b799f8331e7c402c613332b">fillRandomGroups</a> (uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w=0)</td></tr>
+<tr class="memdesc:a1a64fc8a6b799f8331e7c402c613332b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates random groups and sets them to a specific color.  <br /></td></tr>
+<tr class="separator:a1a64fc8a6b799f8331e7c402c613332b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab62aedbc3272888e48d6196b15796f2b" id="r_ab62aedbc3272888e48d6196b15796f2b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab62aedbc3272888e48d6196b15796f2b">setFlags</a> (uint8_t flagByte)</td></tr>
 <tr class="separator:ab62aedbc3272888e48d6196b15796f2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9ddf05da5f3082448be9d9f8a2f1fc80" id="r_a9ddf05da5f3082448be9d9f8a2f1fc80"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ddf05da5f3082448be9d9f8a2f1fc80">setConstantDuty</a> (bool enable)</td></tr>
@@ -141,32 +152,6 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a60cb5fd9820d818777e424d534e1884d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3cbb3351122f38370af63de32fb523a7" id="r_a3cbb3351122f38370af63de32fb523a7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3cbb3351122f38370af63de32fb523a7">~DOPLED</a> ()</td></tr>
 <tr class="separator:a3cbb3351122f38370af63de32fb523a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr><td colspan="2"><div class="groupHeader"></div></td></tr>
-<tr class="memitem:ad6524cea9fe8db586872e04ee4e0fa95" id="r_ad6524cea9fe8db586872e04ee4e0fa95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6524cea9fe8db586872e04ee4e0fa95">fillMatchingAddresses</a> (uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b)</td></tr>
-<tr class="separator:ad6524cea9fe8db586872e04ee4e0fa95"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e18119e85aae7ff98d311035962e43d" id="r_a7e18119e85aae7ff98d311035962e43d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e18119e85aae7ff98d311035962e43d">fillMatchingAddresses</a> (uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)</td></tr>
-<tr class="separator:a7e18119e85aae7ff98d311035962e43d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr><td colspan="2"><div class="groupHeader"></div></td></tr>
-<tr class="memitem:a2aba7b99872eb10defcc4e5e705eb41b" id="r_a2aba7b99872eb10defcc4e5e705eb41b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2aba7b99872eb10defcc4e5e705eb41b">writePixel</a> (uint8_t address, uint8_t r, uint8_t g, uint8_t b)</td></tr>
-<tr class="memdesc:a2aba7b99872eb10defcc4e5e705eb41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a specific pixel to a specific color.  <br /></td></tr>
-<tr class="separator:a2aba7b99872eb10defcc4e5e705eb41b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb045aadeb9a259a6d56232d8a6f7d98" id="r_adb045aadeb9a259a6d56232d8a6f7d98"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb045aadeb9a259a6d56232d8a6f7d98">writePixel</a> (uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)</td></tr>
-<tr class="memdesc:adb045aadeb9a259a6d56232d8a6f7d98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a specific pixel to a specific color.  <br /></td></tr>
-<tr class="separator:adb045aadeb9a259a6d56232d8a6f7d98"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr><td colspan="2"><div class="groupHeader"></div></td></tr>
-<tr class="memitem:ad8be7b575134303325a3e33c118342dc" id="r_ad8be7b575134303325a3e33c118342dc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8be7b575134303325a3e33c118342dc">fillAll</a> (uint8_t r, uint8_t g, uint8_t b)</td></tr>
-<tr class="memdesc:ad8be7b575134303325a3e33c118342dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills all pixels with a specific color.  <br /></td></tr>
-<tr class="separator:ad8be7b575134303325a3e33c118342dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a85f6c7a9a9244ac7d0b9b5abb02cb9ac" id="r_a85f6c7a9a9244ac7d0b9b5abb02cb9ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85f6c7a9a9244ac7d0b9b5abb02cb9ac">fillAll</a> (uint8_t r, uint8_t g, uint8_t b, uint8_t w)</td></tr>
-<tr class="memdesc:a85f6c7a9a9244ac7d0b9b5abb02cb9ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills all pixels with a specific color.  <br /></td></tr>
-<tr class="separator:a85f6c7a9a9244ac7d0b9b5abb02cb9ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr><td colspan="2"><div class="groupHeader"></div></td></tr>
-<tr class="memitem:a1f824dba50ea91a8cb02e3567cede7cf" id="r_a1f824dba50ea91a8cb02e3567cede7cf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f824dba50ea91a8cb02e3567cede7cf">fillRandomGroups</a> (uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b)</td></tr>
-<tr class="memdesc:a1f824dba50ea91a8cb02e3567cede7cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates random groups and sets them to a specific color.  <br /></td></tr>
-<tr class="separator:a1f824dba50ea91a8cb02e3567cede7cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a648c50b50b6695b4c967864791e937e6" id="r_a648c50b50b6695b4c967864791e937e6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a648c50b50b6695b4c967864791e937e6">fillRandomGroups</a> (uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w)</td></tr>
-<tr class="memdesc:a648c50b50b6695b4c967864791e937e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates random groups and sets them to a specific color.  <br /></td></tr>
-<tr class="separator:a648c50b50b6695b4c967864791e937e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Driver for Data Over Power addressable LEDs. </p>
@@ -351,46 +336,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ad8be7b575134303325a3e33c118342dc" name="ad8be7b575134303325a3e33c118342dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad8be7b575134303325a3e33c118342dc">&#9670;&#160;</a></span>fillAll() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void DOPLED::fillAll </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Fills all pixels with a specific color. </p>
-<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">r</td><td>Red value (0-255) </td></tr>
-    <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
-    <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
-    <tr><td class="paramname">w</td><td>White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs. Without w, RGBW LEDs get white = 0. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a85f6c7a9a9244ac7d0b9b5abb02cb9ac" name="a85f6c7a9a9244ac7d0b9b5abb02cb9ac"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a85f6c7a9a9244ac7d0b9b5abb02cb9ac">&#9670;&#160;</a></span>fillAll() <span class="overload">[2/2]</span></h2>
+<a id="a953a4b28e7aa632a9bf1a6d42542de9d" name="a953a4b28e7aa632a9bf1a6d42542de9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a953a4b28e7aa632a9bf1a6d42542de9d">&#9670;&#160;</a></span>fillAll()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -413,7 +360,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>w</em></span>&#160;)</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>w</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -425,68 +372,15 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">r</td><td>Red value (0-255) </td></tr>
     <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
     <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
-    <tr><td class="paramname">w</td><td>White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs. Without w, RGBW LEDs get white = 0. </td></tr>
+    <tr><td class="paramname">w</td><td>White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="ad6524cea9fe8db586872e04ee4e0fa95" name="ad6524cea9fe8db586872e04ee4e0fa95"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad6524cea9fe8db586872e04ee4e0fa95">&#9670;&#160;</a></span>fillMatchingAddresses() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void DOPLED::fillMatchingAddresses </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>mask</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>address</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Sets a group of pixels according to the mask and address.</p>
-<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
-<p>The mask determines which bits of the pixel address are checked by the LEDs. Pixels matching the specified bits will be set.</p>
-<p>Ex: fillMatchingAddresses(0b00000011, 0, 255, 0, 0) - set pixels 0, 4, 8, 12, etc. to red.</p>
-<p>Ex: fillMatchingAddresses(0b11111000, 0, 0, 0, 255) - set pixels 0-7 to blue.</p>
-<p>Ex: fillMatchingAddresses(0b00000010, 0, 0, 255, 0) - set alternating groups of 2 to green.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">mask</td><td>8-bit bitmask indicating which address bits will be checked. </td></tr>
-    <tr><td class="paramname">address</td><td>8-bit address of the first pixel to be set. </td></tr>
-    <tr><td class="paramname">r</td><td>Red value (0-255) </td></tr>
-    <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
-    <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
-    <tr><td class="paramname">w</td><td>White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs. Without w, RGBW LEDs get white = 0. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a7e18119e85aae7ff98d311035962e43d" name="a7e18119e85aae7ff98d311035962e43d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e18119e85aae7ff98d311035962e43d">&#9670;&#160;</a></span>fillMatchingAddresses() <span class="overload">[2/2]</span></h2>
+<a id="ac24c138f3efc322e467863d9c5572c9c" name="ac24c138f3efc322e467863d9c5572c9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac24c138f3efc322e467863d9c5572c9c">&#9670;&#160;</a></span>fillMatchingAddresses()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -519,7 +413,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>w</em></span>&#160;)</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>w</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -536,71 +430,15 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">r</td><td>Red value (0-255) </td></tr>
     <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
     <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
-    <tr><td class="paramname">w</td><td>White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs. Without w, RGBW LEDs get white = 0. </td></tr>
+    <tr><td class="paramname">w</td><td>White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a1f824dba50ea91a8cb02e3567cede7cf" name="a1f824dba50ea91a8cb02e3567cede7cf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1f824dba50ea91a8cb02e3567cede7cf">&#9670;&#160;</a></span>fillRandomGroups() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void DOPLED::fillRandomGroups </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>mask</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>address</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Creates random groups and sets them to a specific color. </p>
-<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
-<p>The mask and address specify which groups of LEDs will be set. The groups are decided on the fly by the LEDs when the first random command is executed. The same group can be addressed multiple times using the same mask and address. Sending a fillAll command will reset the random groups.</p>
-<p>Only the last 4 bits of the mask and address are used.</p>
-<p>Ex:</p>
-<p>fillRandomGroups(0b0001, 0b0000, 255, 0, 0); - Sets random 50% of the string to red.</p>
-<p>fillRandomGroups(0b0001, 0b0001, 0, 255, 0); - Sets the other 50% to green.</p>
-<p>See example project Random for more examples.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">mask</td><td>4-bit bitmask indicating which group bits will be checked. </td></tr>
-    <tr><td class="paramname">address</td><td>4-bit address indicating the group to be addressed. </td></tr>
-    <tr><td class="paramname">r</td><td>Red value (0-255) </td></tr>
-    <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
-    <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
-    <tr><td class="paramname">w</td><td>White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs. Without w, RGBW LEDs get white = 0. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a648c50b50b6695b4c967864791e937e6" name="a648c50b50b6695b4c967864791e937e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a648c50b50b6695b4c967864791e937e6">&#9670;&#160;</a></span>fillRandomGroups() <span class="overload">[2/2]</span></h2>
+<a id="a1a64fc8a6b799f8331e7c402c613332b" name="a1a64fc8a6b799f8331e7c402c613332b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a64fc8a6b799f8331e7c402c613332b">&#9670;&#160;</a></span>fillRandomGroups()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -633,7 +471,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>w</em></span>&#160;)</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>w</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -653,7 +491,7 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">r</td><td>Red value (0-255) </td></tr>
     <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
     <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
-    <tr><td class="paramname">w</td><td>White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs. Without w, RGBW LEDs get white = 0. </td></tr>
+    <tr><td class="paramname">w</td><td>White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs. </td></tr>
   </table>
   </dd>
 </dl>
@@ -765,52 +603,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a2aba7b99872eb10defcc4e5e705eb41b" name="a2aba7b99872eb10defcc4e5e705eb41b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2aba7b99872eb10defcc4e5e705eb41b">&#9670;&#160;</a></span>writePixel() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void DOPLED::writePixel </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>address</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets a specific pixel to a specific color. </p>
-<dl class="section note"><dt>Note</dt><dd>Blocks if a previous transmission is still in progress. Use <a class="el" href="#a60cb5fd9820d818777e424d534e1884d" title="Checks if the previous transmission has completed.">transmitDone()</a> to avoid blocking.</dd></dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">address</td><td>8-bit address of the pixel to be set. </td></tr>
-    <tr><td class="paramname">r</td><td>Red value (0-255) </td></tr>
-    <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
-    <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
-    <tr><td class="paramname">w</td><td>White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs. Without w, RGBW LEDs get white = 0. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="adb045aadeb9a259a6d56232d8a6f7d98" name="adb045aadeb9a259a6d56232d8a6f7d98"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb045aadeb9a259a6d56232d8a6f7d98">&#9670;&#160;</a></span>writePixel() <span class="overload">[2/2]</span></h2>
+<a id="aa312a585dd584bcb7caceadaf831461f" name="aa312a585dd584bcb7caceadaf831461f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa312a585dd584bcb7caceadaf831461f">&#9670;&#160;</a></span>writePixel()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -838,7 +632,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>w</em></span>&#160;)</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>w</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -851,7 +645,7 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">r</td><td>Red value (0-255) </td></tr>
     <tr><td class="paramname">g</td><td>Green value (0-255) </td></tr>
     <tr><td class="paramname">b</td><td>Blue value (0-255) </td></tr>
-    <tr><td class="paramname">w</td><td>White value (0-255). Only sent to RGBW LEDs, ignored for RGB LEDs. Without w, RGBW LEDs get white = 0. </td></tr>
+    <tr><td class="paramname">w</td><td>White value (0-255, default 0). Only sent to RGBW LEDs, ignored for RGB LEDs. </td></tr>
   </table>
   </dd>
 </dl>
