@@ -3,8 +3,8 @@
 #define LED_PIN 2
 #define NUM_LEDS 25 // Number of addresses in the string, cannot exceed 256 (8 bit address)
 
-// RGBW LEDs take a 4th byte for the white channel
-DOPLED myString(LED_PIN, DOPLED::RGBW);
+// RGBW LEDs with a 50us timebase (as used by Minetom strings)
+DOPLED myString(LED_PIN, 50, DOPLED::RGBW);
 
 void setup() {
     myString.begin();

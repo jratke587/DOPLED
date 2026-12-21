@@ -17,6 +17,8 @@ For example:
 - Hello Fairy 200 string has 25 addresses repeating sequentially (0, 1, ..., 24, 0, 1, ...)
 - Dazzle Bright 500 string has 125 addresses in adjacent groups of 4 (0, 0, 0, 0, 1, 1, 1, 1, ... 124, 124, 124, 124).
 
+Some strings (e.g. Minetom) also have a warm white channel. Create these with `DOPLED::RGBW` and pass a white value to the color methods, see the RGBW example.
+
 There are 4 ways to control these LEDS:
 - [DOPLED::fillAll](https://jratke587.github.io/DOPLED/classDOPLED.html#ad8be7b575134303325a3e33c118342dc) - Sets the entire string to a specific color.
 - [DOPLED::writePixel](https://jratke587.github.io/DOPLED/classDOPLED.html#a2aba7b99872eb10defcc4e5e705eb41b) - Sets a specific address to a specific color.
@@ -24,18 +26,6 @@ There are 4 ways to control these LEDS:
 - [DOPLED::fillRandomGroups](https://jratke587.github.io/DOPLED/classDOPLED.html#a1f824dba50ea91a8cb02e3567cede7cf) - Each LED will assign itself to a group randomly which can then be addressed.
 
 These LEDs use a very slow protocol (up to 14ms per command), so addressing in groups is important for smooth effects.
-
-## RGBW Strings
-Some strings (e.g. Minetom strings with warm white LEDs) have a 4th white channel. These take an extra white byte at the end of every color command.
-
-Pass `DOPLED::RGBW` to the constructor, then use the RGBW versions of the color methods, which take a 4th white value:
-```cpp
-DOPLED myString(LED_PIN, DOPLED::RGBW); // or DOPLED myString(LED_PIN, 70, DOPLED::RGBW);
-
-myString.fillAll(0, 0, 0, 255);         // All LEDs white
-myString.writePixel(3, 255, 0, 0, 128); // Address 3 red + half white
-```
-With RGBW LEDs the RGB methods send white = 0. RGBW strings also accept RGB commands, so the default RGB mode can be used if the white channel is not needed. See the RGBW example.
 
 ## Constant Brightness
 The LEDs are powered by the data line, so sending data dims them slightly. Each bit switches the power off for the same amount of time, but a '1' bit keeps it on 3 times longer than a '0' bit. When packets are sent back to back (e.g. during animations), the brightness therefore depends on the data being sent and on whether data is being sent at all.

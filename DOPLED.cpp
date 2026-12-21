@@ -24,6 +24,10 @@ bool dopled_tx_done_callback(
   return false;
 }
 
+DOPLED::DOPLED(uint8_t pin, uint8_t timeBase_us) : DOPLED(pin, timeBase_us, RGB) {}
+
+DOPLED::DOPLED(uint8_t pin) : DOPLED(pin, DEFAULT_TIMING_BASE_US, RGB) {}
+
 DOPLED::DOPLED(uint8_t pin, uint8_t timeBase_us, ChannelMode channels)
 {
   _pin = pin;
@@ -56,10 +60,6 @@ DOPLED::DOPLED(uint8_t pin, uint8_t timeBase_us, ChannelMode channels)
 
   ESP_ERROR_CHECK(rmt_tx_register_event_callbacks(led_chan, &cbs, this));
 }
-
-DOPLED::DOPLED(uint8_t pin) : DOPLED(pin, DEFAULT_TIMING_BASE_US) {}
-
-DOPLED::DOPLED(uint8_t pin, ChannelMode channels) : DOPLED(pin, DEFAULT_TIMING_BASE_US, channels) {}
 
 esp_err_t DOPLED::rmt_new_dopled_encoder(rmt_encoder_handle_t *ret_encoder)
 {
