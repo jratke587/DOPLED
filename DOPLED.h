@@ -35,7 +35,7 @@ public:
         RGBW, ///< Red, green, blue and white: color commands send a 4th byte for white.
     };
     /**
-     * @brief Color channel bits for fillChannels() and fillChannelsWithHead().
+     * @brief Color channel bits for drawComet().
      */
     enum ChannelBits : uint8_t
     {
@@ -187,61 +187,58 @@ public:
      */
     void fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0);
     /**
-     * @brief Fills all pixels with a fixed brightness color made of whole channels.
+     * @brief Draws a comet: a head pixel followed by a fading tail.
      *
      * @note Blocks if a previous transmission is still in progress.
      * Use transmitDone() to avoid blocking.
      *
      * @details
+     * Uses the LEDs' effect command (0x60), which the original controllers use
+     * for a chase effect. Every pixel is redrawn:
+     *
+     * - The head, at headAddress, is white (or the channels color if whiteHead
+     *   is false).
+     *
+     * - The tail, the pixels behind the head (lower addresses), shows the
+     *   channels color, fading with distance from the head until it is off one
+     *   full address range (2^addressBits addresses) behind it. The tail wraps
+     *   around from address 0 to the end of the address range, so the pixels
+     *   just ahead of the head show the end of the tail: off or nearly off.
+     *
+     * - Nothing shown by previous commands is kept.
+     *
      * Each channel is either off or on at a fixed medium brightness chosen by
-     * the LEDs, so only 15 colors are possible. Uses the LEDs' effect command
-     * (0x60), which the original controllers use for some built in effects.
+     * the LEDs, so only 15 colors are possible.
      *
-     * Ex: fillChannels(DOPLED::CHANNEL_RED | DOPLED::CHANNEL_BLUE) - set all pixels to purple.
-     *
-     * Ex: fillChannels(0) - turn all pixels off.
-     *
-     * @param channels Channels to turn on, a combination of ChannelBits.
-     */
-    void fillChannels(uint8_t channels);
-    /**
-     * @brief Fills all pixels like fillChannels() and sets one pixel to white.
-     *
-     * @note Blocks if a previous transmission is still in progress.
-     * Use transmitDone() to avoid blocking.
-     *
-     * @details
-     * All pixels show the channels color (see fillChannels()), except the pixel
-     * at the given address, which shows white. The LEDs do not animate on their
-     * own: send this command repeatedly with a changing address to move the
-     * white pixel. Uses the LEDs' effect command (0x60), which the original
-     * controllers use for a chase effect.
+     * The LEDs do not animate on their own: send this command repeatedly with
+     * a changing headAddress to move the comet.
      *
      * The LEDs compare the lowest addressBits bits (4-8) of their own address
-     * with the head address. The default of 8 compares the full address and
-     * works on any string. Fewer bits are only needed for:
+     * with the head address, so addressBits also sets the tail length. Use the
+     * fewest bits that cover every address of the string, e.g. 5 bits (0-31)
+     * for 25 addresses. With more bits the tail barely fades over a short
+     * string, which looks like a fill up to the head. With too few bits the
+     * comet repeats: with 4 bits, a string with 25 addresses shows heads at both
+     * address 5 and 21 (16 + 5).
      *
-     * - Mirror: the address is counted down from 2^addressBits - 1. Use the
-     *   fewest bits that cover the string, e.g. 5 bits (0-31) for 25 addresses,
-     *   otherwise the mirrored address may not exist on the string.
+     * Set reverse to draw the tail on the other side of the head (higher
+     * addresses, wrapping around at the end of the address range), for a comet
+     * moving towards address 0. The original controllers reverse the direction
+     * each time the comet reaches the end of the string.
      *
-     * - Wrapping: addresses that differ only in the higher bits light together.
-     *   With 4 bits, a string with 25 addresses lights both address 5 and 21
-     *   (16 + 5) for address 5.
+     * Ex: drawComet(DOPLED::CHANNEL_BLUE, 10, 5) - white head at address 10 with
+     * a blue tail on addresses 9, 8, 7, ...
      *
-     * Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 10) - blue string with
-     * a white pixel at address 10.
+     * Ex: drawComet(DOPLED::CHANNEL_RED, 10, 5, true, true) - white head at
+     * address 10 with a red tail on addresses 11, 12, 13, ...
      *
-     * Ex: fillChannelsWithHead(DOPLED::CHANNEL_BLUE, 0, 5, true) - white pixel
-     * at address 31 (5 address bits cover addresses 0-31).
-     *
-     * @param channels Channels to turn on for all other pixels, a combination of ChannelBits.
-     * @param address Address of the white pixel. Only the lowest addressBits bits are used.
+     * @param channels Channels to turn on for the tail, a combination of ChannelBits.
+     * @param headAddress Address of the head pixel. Only the lowest addressBits bits are used.
      * @param addressBits Number of address bits the LEDs compare (4-8, clamped, default 8).
-     * @param mirror Count the address down from the end of the address range
-     *               (2^addressBits - 1 - address) instead of up from 0.
+     * @param whiteHead Show the head in white (default true) instead of the channels color.
+     * @param reverse Draw the tail on the higher address side of the head (default false).
      */
-    void fillChannelsWithHead(uint8_t channels, uint8_t address, uint8_t addressBits = 8, bool mirror = false);
+    void drawComet(uint8_t channels, uint8_t headAddress, uint8_t addressBits = 8, bool whiteHead = true, bool reverse = false);
     /**
      * @brief Sets the flag bits (last 3 bits) of every command byte.
      *
@@ -290,7 +287,7 @@ public:
      * Padding makes packets longer: a padded set/write command always takes
      * 203 timebases (~14.2ms at 70us), a fill 137 and a random fill 170.
      * For RGBW LEDs: set/write 236, fill 170 and random fill 203.
-     * Effect commands (fillChannels, fillChannelsWithHead) take 137.
+     * drawComet takes 137.
      * Disabled by default.
      *
      * @param enable true to pad every packet to a constant duty cycle.

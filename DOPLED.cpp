@@ -216,32 +216,26 @@ void DOPLED::fillRandomGroups(uint8_t mask, uint8_t address, uint8_t r, uint8_t 
   sendRaw(pkt, _channels == RGBW ? 6 : 5);
 };
 
-void DOPLED::fillChannels(uint8_t channels)
-{
-  uint8_t pkt[4];
-  pkt[0] = _effectCommand;
-  pkt[1] = 0; // control: no head
-  pkt[2] = channels & 0x0F;
-  pkt[3] = 0; // head position, unused
-
-  sendRaw(pkt, sizeof(pkt));
-};
-
-void DOPLED::fillChannelsWithHead(uint8_t channels, uint8_t address, uint8_t addressBits, bool mirror)
+void DOPLED::drawComet(uint8_t channels, uint8_t headAddress, uint8_t addressBits, bool whiteHead, bool reverse)
 {
   if (addressBits < 4)
     addressBits = 4;
   if (addressBits > 8)
     addressBits = 8;
   const uint16_t size = 1 << addressBits;
+  uint8_t address = headAddress & (size - 1);
+
+  // In reverse the LEDs count the head address down from the end of the address range
+  if (reverse)
+    address = size - 1 - address;
 
   uint8_t pkt[4];
   pkt[0] = _effectCommand;
-  // control: bit 7 mirror, bit 5 head, bits 2-0 address size class (0 = 4 bits ... 4 = 8 bits)
-  pkt[1] = (mirror ? 0x80 : 0) | 0x20 | (addressBits - 4);
+  // control: bit 7 reverse, bit 5 white head, bits 2-0 address size class (0 = 4 bits ... 4 = 8 bits)
+  pkt[1] = (reverse ? 0x80 : 0) | (whiteHead ? 0x20 : 0) | (addressBits - 4);
   pkt[2] = channels & 0x0F;
   // head position in 1/256 of the address range: the LEDs light address pos / (256 / size)
-  pkt[3] = (address & (size - 1)) * (256 / size);
+  pkt[3] = address * (256 / size);
 
   sendRaw(pkt, sizeof(pkt));
 };

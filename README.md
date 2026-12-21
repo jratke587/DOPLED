@@ -24,7 +24,7 @@ There are 5 ways to control these LEDS:
 - [DOPLED::writePixel](https://jratke587.github.io/DOPLED/classDOPLED.html#a2aba7b99872eb10defcc4e5e705eb41b) - Sets a specific address to a specific color.
 - [DOPLED::fillMatchingAddresses](https://jratke587.github.io/DOPLED/classDOPLED.html#ad6524cea9fe8db586872e04ee4e0fa95) - Uses an address and a bitmask to set addresses that match the specified bits.
 - [DOPLED::fillRandomGroups](https://jratke587.github.io/DOPLED/classDOPLED.html#a1f824dba50ea91a8cb02e3567cede7cf) - Each LED will assign itself to a group randomly which can then be addressed.
-- [DOPLED::fillChannels](https://jratke587.github.io/DOPLED/classDOPLED.html) / [DOPLED::fillChannelsWithHead](https://jratke587.github.io/DOPLED/classDOPLED.html) - Sets the entire string to a fixed brightness color, optionally with one white pixel. Used by the original controllers for chase effects.
+- [DOPLED::drawComet](https://jratke587.github.io/DOPLED/classDOPLED.html) - Draws a white head with a fading tail of a fixed brightness color. Used by the original controllers for chase effects.
 
 These LEDs use a very slow protocol (up to 14ms per command), so addressing in groups is important for smooth effects.
 
